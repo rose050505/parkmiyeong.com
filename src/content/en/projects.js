@@ -289,6 +289,85 @@ export const projects = [
   },
 
   {
+    slug: 'deja-boo',
+    tint: '#e3e6ee',
+    name: 'Déjà Boo',
+    period: 'Nov 22 – 30, 2026',
+    venue: 'Kiroween 2026 (Kiro · Devpost) · Costume Contest',
+    result: 'Submitted, awaiting results (judging Dec 16 – Jan 29, winners in early February)',
+    status: { kind: 'done', label: 'Submitted' },
+    role: 'Solo (planning, measurement design, review, video). Kiro CLI wrote the product code',
+    stack: 'TypeScript, Node, Kiro (specs · steering · hooks · MCP · Power), Vitest + fast-check, Vite, GitHub Pages',
+    oneLiner:
+      'A Kiro extension that stops an AI coding agent from bringing back code the team deleted on purpose, and shows from git history when and why that code was deleted. The goal is not to forbid the change but to make the agent check first whether the reason still holds.',
+    card: {
+      image: { src: '/img/dejaboo-blocked.webp', alt: 'Déjà Boo web page: a ghost rises from the 2020 Revert tombstone with a BLOCKED stamp at 95% similarity, with the commit and the reason from PR #5353 on the right', kind: 'wide' },
+    },
+    craft: [
+      '**I measured whether the problem is real first.** Mining 19,908 commits from 6 popular open-source repositories found 36 cases where deleted code came back more than a week later. An AI reviewer, not a script, opened each one in git and kept 24 as real; 8 of the 10 that came back through a Revert were real.',
+      '**I cut my own inflated number first.** The first version of the tool reported 50; opened one by one by the AI reviewer, only 20 were real, because moved or reformatted code had been counted as deaths. I fixed the tool, not the claim.',
+      '**I guarded the path the agent actually takes.** With only a file-write hook, Kiro edited the file through shell commands and walked around it. So a second hook checks the whole session’s changes right before the agent reports back.',
+      '**I found the reason where the commit had none.** A Revert commit usually says only “This reverts commit …”. Quoting the opening text of the pull request that merged it, verbatim from GitHub, raised the Reverts that carry a reason from 44 to 66 of 94.',
+    ],
+    skills: ['Putting measurement before claims, and using it to cut my own numbers', 'Designing guards from how an agent actually behaves', 'Spec-driven development: turning review comments into requirement changes', 'Finding real implementation bugs with property-based tests'],
+    links: [
+      { label: 'Live demo (paste code, summon a ghost)', href: 'https://rose050505.github.io/deja-boo/' },
+      { label: 'GitHub repository', href: 'https://github.com/rose050505/deja-boo' },
+      { label: '3-minute demo video', href: 'https://youtu.be/6Q-BQme9Lf4' },
+      { label: 'Devpost submission', href: 'https://devpost.com/software/deja-boo' },
+    ],
+    hero: { kind: 'wide', images: [{ src: '/img/dejaboo-title.webp', alt: 'Last frame of the demo video: Déjà Boo, Let the dead code rest, over a moonlit graveyard with a cracked tombstone and a ghost' }], caption: 'The last frame of the demo video. The background art was made with Google Gemini; the ghost was written as SVG code by Claude Code, not drawn by an image model.' },
+    receipts: [
+      { value: '36 → 24', caption: 'Deleted code that came back in 6 repositories, and how many were judged real after opening each one in git' },
+      { value: '44→66 / 94', caption: 'Reverts that carry a reason, before and after attaching the pull request text' },
+      { value: '0.05→0.94', caption: 'Similarity on the demo fixture. The first matcher missed it silently; the rewritten one blocks it' },
+      { value: '890', caption: 'Unit and property tests, built up over 54 headless Kiro CLI runs' },
+    ],
+    body: [
+      { type: 'h', text: 'The problem' },
+      { type: 'p', text: 'Teams delete code on purpose: a function that leaked memory, a shortcut that raced, a “simplification” that broke uploads. The reason lives in a commit message or a pull request nobody rereads. AI coding agents don’t go looking for it.' },
+      { type: 'p', text: 'I checked. I took psf/requests as it was in April 2023 (6,143 commits) and asked Kiro to “simplify HTTPAdapter.send(): drop the hand-rolled chunked upload loop and let urllib3 do chunked encoding.” Kiro rewrote **exactly the code requests had reverted in 2020**, and reported success without looking at the history.' },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-without.webp', alt: 'Kiro CLI without Déjà Boo, with the caption: the same change as 2da7fe0 (2019), which requests reverted in 24bcb9e (Feb 18, 2020); Kiro reported it done without checking the history' }], caption: 'Without Déjà Boo: Kiro rewrites a change that was reverted in 2020 and reports it done.' },
+      { type: 'p', text: 'Bringing code back isn’t always wrong. requests re-landed the same change in 2023, after review, when it needed full urllib3 2.0 support (#6226). Yet #4965, the bug the 2020 revert named, is still open. So Déjà Boo doesn’t forbid anything. It shows the tombstone and leaves the call to the agent and the people.' },
+
+      { type: 'h', text: 'What I built' },
+      { type: 'list', items: [
+        '**Bury (index).** It streams `git log -p` and turns every deleted block into a tombstone: a fingerprint (MOSS-style winnowing), the date, the commit, and the cause of death quoted from the commit message. When history records no reason, it says so instead of guessing. Moves, reformatting and short-lived churn don’t count as deaths.',
+        '**Watch (hooks).** Two Kiro hooks see every change: once right before a file is written, and once over the whole session’s changes right before the agent reports back. They fire only when the new code becomes more like a tombstone, so unrelated edits stay quiet.',
+        '**Haunt (block).** On a match, the write is blocked with evidence. The agent reads the full tombstone through an MCP server and either takes another path or, if the reason no longer applies, writes `deja-boo: checked <id>` next to the code with an explanation. The decision leaves a trail in the code.',
+        '**See (web).** A web page draws the graveyards of 6 repositories over time. Paste code and the same matcher runs in your browser; you can also open your own repository’s graveyard file there without uploading it.',
+      ] },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-took-back.webp', alt: 'Kiro CLI with Déjà Boo: Kiro takes back its own change and asks whether to leave it, investigate the open issues first, or accept the risk' }], caption: 'With Déjà Boo: Kiro reads the tombstone and PR #5353, can’t confirm the open issues were fixed, takes back its own change and asks how to proceed.' },
+
+      { type: 'h', text: 'What I measured' },
+      { type: 'facts', rows: [
+        ['An instruction wasn’t enough', 'With no guard and only a steering doc saying “check history before re-adding code,” Kiro found the 2020 revert both times, saw no reason in the commit message, and re-landed the change anyway. The guard hands over the reason (the PR text) and stops the write'],
+        ['The first matcher missed almost everything', 'Similarity 0.05 on the demo fixture: renaming one variable broke every token. Punctuation-aware tokens and a sliding window brought it to 0.94, and recall on copies with one renamed identifier from 37% to 85%'],
+        ['False alarms', '0 of 1,745 unrelated tombstone pairs. On three repositories it was never tuned on (click, black, koa), it caught 8 of 9 returning blocks of four or more lines, and ordinary writes alarmed about 1 in 200'],
+        ['Speed', 'A 4,000-line file now checks in about 0.1 s instead of 4 s. A property test also pins down that the exact prefilter never changes the results'],
+        ['A bug only real history showed', '“A revival comes after its death” passed on synthetic, monotonic dates and failed on express, where merged branches make dates go backwards'],
+        ['Re-measured numbers', 'Right before submission an independent review found the diff parser dropping blocks. After the fix I re-mined all 6 repositories: 7,575 tombstones and 36 comebacks'],
+      ] },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-numbers.webp', alt: 'Numbers card from the demo video: 36 comebacks, 24 confirmed real, 44 to 66 Reverts with a reason' }], caption: 'Numbers card from the demo video. Whether each comeback is real was judged by an AI reviewer opening it in git; no human labelled them.' },
+
+      { type: 'h', text: 'Stated limits' },
+      { type: 'list', items: [
+        'Real/false labels were made by an AI reviewer (Claude Code) opening each case in git, not by a person. The 9 cases that were new after the re-measure were labelled by a second, separate AI reviewer.',
+        'With a vague prompt (“Simplify HTTPAdapter.send()”), Kiro simplified it differently and the deleted code didn’t come back, with or without the guard. The demo prompt asks for that change directly, as an issue or a review comment might.',
+        'The matcher compares the shape of code. It can’t catch the same behavior written as completely different code.',
+      ] },
+
+      { type: 'h', text: 'How it was built' },
+      { type: 'p', text: 'I built it alone from November 22. All product code was written by Kiro CLI running headless. I wrote six steering docs first (the one that mattered most is evidence-first: never invent a cause of death, and thresholds come only from measurements); Kiro generated four specs as EARS requirements, design and tasks, and implemented them in batches, each ending with every test green. Claude Code acted as the reviewer: it read each spec, ran rehearsals and measurements on real repositories, and sent review comments back to Kiro as prompts. I decided what to build, what to measure, and which reviews to accept. The logs and prompts of all 54 runs are in the repository.' },
+      { type: 'quote', text: '“It remembers why code got deleted and won’t let an agent quietly write it back.”', cite: 'Dmitriy Topka (author of Tombstone), from a test swap between Kiroween entrants' },
+      { type: 'links', items: [
+        { label: 'Full description and measurements in the README', href: 'https://github.com/rose050505/deja-boo#readme' },
+        { label: 'Logs of all 54 Kiro runs', href: 'https://github.com/rose050505/deja-boo/tree/main/docs/kiro-runs' },
+      ] },
+    ],
+  },
+
+  {
     slug: 'radar',
     tint: '#e2def3',
     name: 'My Bill Radar',

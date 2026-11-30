@@ -1,4 +1,4 @@
-// 제대로 만들어 내놓은 것 다섯. 순서는 설득력 순(수상 → 운영 중 → 매일 쓰는 개인 시스템 → 출품 → 진행 중).
+// 제대로 만들어 내놓은 것 여섯. 순서는 설득력 순(수상 → 운영 중 → 매일 쓰는 개인 시스템 → 출품 → 진행 중).
 // craft: 공들여 다듬은 부분(굵은 첫 문장 + 설명). skills: 이 프로젝트로 키운 능력.
 // 숫자는 전부 저장소·발표자료·기술노트에 적힌 실측값이고, 어디서 왔는지는 각 페이지 끝에 적는다.
 
@@ -285,6 +285,85 @@ export const projects = [
       { type: 'links', items: [
         { label: 'README에 적힌 전체 설명과 측정 기록', href: 'https://github.com/rose050505/pricesignal#readme' },
         { label: '녹화된 실행 8개를 실제 UI로 다시 보기', href: 'https://rose050505.github.io/pricesignal/' },
+      ] },
+    ],
+  },
+
+  {
+    slug: 'deja-boo',
+    tint: '#e3e6ee',
+    name: 'Déjà Boo',
+    period: '2026년 11월 22일 – 30일',
+    venue: 'Kiroween 2026 (Kiro · Devpost) · Costume Contest',
+    result: '출품, 결과 대기 (심사 12월 16일 – 1월 29일, 발표 2월 초)',
+    status: { kind: 'done', label: '출품' },
+    role: '혼자 (기획·측정 설계·검토·영상). 제품 코드는 Kiro CLI가 씀',
+    stack: 'TypeScript, Node, Kiro (spec · steering · hook · MCP · Power), Vitest + fast-check, Vite, GitHub Pages',
+    oneLiner:
+      'AI 코딩 에이전트가 팀이 일부러 지운 코드를 되살리려 하면, git 기록에서 그 코드가 언제 왜 지워졌는지 찾아 보여 주며 쓰기를 막는 Kiro 확장. 막는 게 목적이 아니라, 지운 이유가 아직 유효한지 에이전트가 먼저 확인하게 하는 게 목적입니다.',
+    card: {
+      image: { src: '/img/dejaboo-blocked.webp', alt: 'Déjà Boo 웹 화면. 유령이 2020년 Revert 묘비에서 올라와 95% 유사로 BLOCKED 도장이 찍히고, 오른쪽에 커밋과 PR #5353의 이유가 보인다', kind: 'wide' },
+    },
+    craft: [
+      '**문제가 진짜인지부터 쟀습니다.** 인기 오픈소스 저장소 6개의 커밋 19,908개를 캐서, 지워진 코드가 일주일 넘게 지나 다시 들어온 경우 36건을 찾았습니다. 스크립트가 아니라 AI 검토자가 하나씩 git에서 열어 진짜 24건만 남겼고, Revert로 돌아온 10건 중 8건이 진짜였습니다.',
+      '**부풀려진 제 숫자를 먼저 깎았습니다.** 첫 도구는 50건이라고 했지만 AI 검토자가 하나씩 열어 보니 진짜는 20건이었습니다. 코드를 옮기거나 줄만 바꾼 것을 죽음으로 셌기 때문입니다. 주장을 바꾸지 않고 도구를 고쳤습니다.',
+      '**에이전트가 실제로 쓰는 길을 막았습니다.** 파일 쓰기 훅만 걸었더니 Kiro는 셸 명령으로 파일을 고쳐 훅을 비켜 갔습니다. 그래서 에이전트가 일을 마치기 직전에 세션 전체의 변경을 검사하는 두 번째 훅을 더했습니다.',
+      '**이유가 없는 곳에서 이유를 찾아 붙였습니다.** Revert 커밋은 대개 「This reverts commit …」뿐입니다. 그 커밋을 합친 PR의 첫 글을 GitHub에서 그대로 인용해 붙이자, 이유가 남은 Revert가 94개 중 44개에서 66개로 늘었습니다.',
+    ],
+    skills: ['주장보다 측정을 먼저 세우고, 측정으로 자기 숫자를 깎기', '에이전트의 실제 행동을 관찰해 가드 설계하기', 'spec 중심 개발로 검토 의견을 요구사항 변경으로 바꾸기', '속성 기반 테스트로 실제 구현 버그 찾기'],
+    links: [
+      { label: '웹 데모 (붙여 넣고 유령 부르기)', href: 'https://rose050505.github.io/deja-boo/' },
+      { label: 'GitHub 저장소', href: 'https://github.com/rose050505/deja-boo' },
+      { label: '3분 데모 영상', href: 'https://youtu.be/6Q-BQme9Lf4' },
+      { label: 'Devpost 출품 페이지', href: 'https://devpost.com/software/deja-boo' },
+    ],
+    hero: { kind: 'wide', images: [{ src: '/img/dejaboo-title.webp', alt: '데모 영상 마지막 장면. Déjà Boo, Let the dead code rest. 달밤 묘지 그림 앞에 금 간 비석과 유령' }], caption: '데모 영상의 마지막 장면. 배경 그림은 Google Gemini로 만들었고, 유령은 이미지 모델이 아니라 Claude Code가 SVG 코드로 그렸습니다.' },
+    receipts: [
+      { value: '36 → 24', caption: '6개 저장소에서 지워졌다가 돌아온 코드, 그중 git에서 하나씩 열어 진짜로 판정한 수' },
+      { value: '44→66 / 94', caption: 'Revert 가운데 지운 이유가 남은 수. PR 글을 붙이기 전과 뒤' },
+      { value: '0.05→0.94', caption: '데모 예제에 대한 유사도. 첫 매처는 조용히 놓쳤고, 다시 짠 매처는 막는다' },
+      { value: '890', caption: '단위 · 속성 테스트. Kiro CLI를 헤드리스로 54번 돌려 쌓았다' },
+    ],
+    body: [
+      { type: 'h', text: '어떤 문제인가' },
+      { type: 'p', text: '팀은 코드를 일부러 지웁니다. 메모리가 새던 함수, 경쟁 상태가 생기던 지름길, 업로드를 망가뜨린 「단순화」. 이유는 아무도 다시 읽지 않는 커밋 메시지나 PR에 남습니다. AI 코딩 에이전트는 그 기록을 찾아보지 않습니다.' },
+      { type: 'p', text: '실제로 확인했습니다. psf/requests를 2023년 4월 상태(커밋 6,143개)로 꺼내 Kiro에게 「HTTPAdapter.send()를 단순화해서, 손으로 짠 청크 업로드 루프를 빼고 urllib3에 맡겨 줘」라고 했습니다. Kiro는 requests가 **2020년에 되돌린 바로 그 코드**를 다시 쓰고, 기록은 보지 않은 채 성공했다고 보고했습니다.' },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-without.webp', alt: 'Déjà Boo 없이 돌린 Kiro CLI 화면. 2019년의 2da7fe0과 같은 변경이고 2020년에 24bcb9e로 되돌려진 것인데 Kiro가 기록을 확인하지 않고 완료했다고 보고했다는 자막' }], caption: 'Déjà Boo 없이. Kiro가 2020년에 되돌려진 변경을 다시 쓰고 완료라고 보고하는 장면.' },
+      { type: 'p', text: '다만 되살리는 게 늘 틀린 것은 아닙니다. requests는 같은 변경을 2023년에, 검토를 거쳐, urllib3 2.0을 지원해야 할 때 다시 넣었습니다(#6226). 그런데 2020년 되돌림이 이름을 댄 버그 #4965는 지금도 열려 있습니다. 그래서 Déjà Boo는 금지하지 않습니다. 묘비를 보여 주고, 판단은 에이전트와 사람이 하게 합니다.' },
+
+      { type: 'h', text: '무엇을 만들었나' },
+      { type: 'list', items: [
+        '**묻기(index).** `git log -p`를 흘려 읽어 지워진 코드 덩어리마다 묘비를 만듭니다. 묘비에는 지문(MOSS식 winnowing), 날짜, 커밋, 그리고 커밋 메시지에서 그대로 가져온 사인(死因)이 들어갑니다. 기록에 이유가 없으면 추측하지 않고 「이유 없음」이라고 적습니다. 코드를 옮긴 것, 줄만 바꾼 것, 금방 다시 들어온 것은 죽음으로 치지 않습니다.',
+        '**지켜보기(hook).** Kiro 훅 두 개가 모든 변경을 봅니다. 파일을 쓰기 직전에 한 번, 에이전트가 보고하기 직전에 세션 전체 변경을 한 번. 새 코드가 묘비와 더 닮아질 때만 울리므로 상관없는 수정에는 조용합니다.',
+        '**나타나기(block).** 닮으면 쓰기를 막고 증거를 보여 줍니다. 에이전트는 MCP 서버로 묘비 전체를 읽고, 다른 길을 찾거나, 이유가 더는 맞지 않으면 코드 옆에 `deja-boo: checked <id>`와 그 까닭을 남깁니다. 결정이 코드에 흔적으로 남습니다.',
+        '**보기(web).** 6개 저장소의 묘지를 시간 순으로 그린 웹 페이지입니다. 코드를 붙여 넣으면 같은 매처가 브라우저 안에서 돌고, 내 저장소의 묘지 파일도 올리지 않고 그 자리에서 열 수 있습니다.',
+      ] },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-took-back.webp', alt: 'Déjà Boo를 켠 Kiro CLI 화면. Kiro가 자기 변경을 되돌리고 그대로 두기, 열린 이슈 먼저 조사하기, 위험 감수 중 고르라고 묻는다' }], caption: 'Déjà Boo를 켜고. Kiro가 묘비와 PR #5353을 읽고, 열린 이슈가 고쳐졌는지 확인할 수 없자 자기 변경을 되돌리고 어떻게 할지 묻는 장면.' },
+
+      { type: 'h', text: '재 본 것들' },
+      { type: 'facts', rows: [
+        ['지시만으로는 부족했다', '가드 없이 「코드를 다시 넣기 전에 기록을 확인하라」는 steering 문서만 줬을 때, Kiro는 두 번 다 2020년 되돌림을 찾고도 커밋 메시지에 이유가 없자 변경을 다시 넣었다. 가드는 이유(PR 글)를 건네고 쓰기를 멈춘다'],
+        ['첫 매처는 거의 다 놓쳤다', '데모 예제 유사도 0.05. 변수 이름 하나만 바뀌어도 토큰이 다 깨졌다. 구두점을 나누는 토큰과 미끄러지는 창으로 바꿔 0.94, 이름 하나 바꾼 사본 재현율은 37%에서 85%로'],
+        ['헛경보', '서로 관계없는 묘비 쌍 1,745개에서 0건. 손대지 않은 저장소 세 곳(click, black, koa)에서는 4줄 이상 돌아온 덩어리를 9번 중 8번 잡고, 평범한 쓰기는 200번에 한 번꼴로 울렸다'],
+        ['속도', '4,000줄 파일 검사가 4초에서 약 0.1초로. 정확히 같은 후보를 먼저 거르는 단계가 결과를 바꾸지 않는다는 것도 속성 테스트로 묶었다'],
+        ['실제 기록만 보여 준 버그', '합쳐진 브랜치 때문에 날짜가 거꾸로 가는 express에서 「되살아남은 죽음보다 나중」이라는 속성이 깨졌다. 단조 증가 날짜로 만든 합성 데이터는 통과하던 속성이다'],
+        ['다시 잰 숫자', '제출 직전 독립 검토가 diff 파서가 덩어리를 빠뜨리는 버그를 찾았다. 고친 뒤 6개 저장소를 전부 다시 캐서 묘비 7,575개, 돌아온 코드 36건으로 숫자를 새로 맞췄다'],
+      ] },
+      { type: 'figure', kind: 'wide', images: [{ src: '/img/dejaboo-numbers.webp', alt: '데모 영상의 숫자 카드. 36 comebacks, 24 confirmed real, 44에서 66 Reverts with a reason' }], caption: '데모 영상의 숫자 카드. 진짜 여부는 AI 검토자가 git에서 하나씩 열어 판정했고, 사람이 판정한 건은 없습니다.' },
+
+      { type: 'h', text: '밝혀 둔 한계' },
+      { type: 'list', items: [
+        '진짜 · 가짜 판정은 사람이 아니라 AI 검토자(Claude Code)가 git을 하나씩 열어 했습니다. 재측정 뒤 새로 나온 9건은 따로 둔 두 번째 AI 검토자가 판정했습니다.',
+        '막연한 프롬프트(「HTTPAdapter.send()를 단순화해 줘」)에서는 Kiro가 다른 방식으로 단순화해서, 가드가 있든 없든 지워진 코드가 돌아오지 않았습니다. 데모 프롬프트는 이슈나 리뷰 의견처럼 그 변경을 직접 요구합니다.',
+        '매처는 코드 모양을 비교합니다. 같은 일을 전혀 다른 코드로 하는 경우는 잡지 못합니다.',
+      ] },
+
+      { type: 'h', text: '만든 방식' },
+      { type: 'p', text: '11월 22일부터 혼자 만들었습니다. 제품 코드는 전부 Kiro CLI가 헤드리스로 썼습니다. steering 문서 여섯 개를 먼저 쓰고(가장 중요한 것은 「사인을 지어내지 말고, 기준값은 측정에서만 가져온다」는 evidence-first), Kiro가 EARS 요구사항, 설계, 작업으로 spec 네 개를 만들고 묶음마다 테스트를 모두 통과시키며 구현했습니다. Claude Code는 검토자로 spec을 읽고, 실제 저장소에서 리허설과 측정을 돌리고, 검토 의견을 Kiro에 프롬프트로 넘겼습니다. 저는 무엇을 만들지, 무엇을 재야 하는지, 어떤 검토를 받아들일지를 정했습니다. 실행 54번의 기록과 프롬프트가 저장소에 그대로 있습니다.' },
+      { type: 'quote', text: '"It remembers why code got deleted and won\'t let an agent quietly write it back."', cite: 'Dmitriy Topka (Tombstone 제작자), Kiroween 참가자끼리 서로 테스트해 준 스왑에서' },
+      { type: 'links', items: [
+        { label: 'README에 적힌 전체 설명과 측정 기록', href: 'https://github.com/rose050505/deja-boo#readme' },
+        { label: 'Kiro 실행 54번의 기록', href: 'https://github.com/rose050505/deja-boo/tree/main/docs/kiro-runs' },
       ] },
     ],
   },

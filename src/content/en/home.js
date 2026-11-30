@@ -54,4 +54,5 @@ export const log = [
   { when: 'Oct', text: 'DACON port vessel matching. Got to 0.936, then scrapped it. Kept the lesson as tooling.', to: '/how#leaderboard' },
   { when: 'Oct 22 – 28', text: 'PriceSignal. Submitted to Open Agent Hackathon 2026. 122nd of 547, no award.', to: '/p/pricesignal' },
   { when: 'Nov 15', text: 'Redline. A practice service for checking an AI agent\'s work log against the source documents and finding what it got wrong (redline.parkmiyeong.com). Entered solo in the AI Woowangthon; did not make the finals.' },
+  { when: 'Nov 22 – 30', text: 'Déjà Boo. Entered in Kiroween 2026. A Kiro extension that stops an AI agent from bringing back code the team deleted, and shows why it was deleted from git history. Results in February.', to: '/p/deja-boo' },
 ]

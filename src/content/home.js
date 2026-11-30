@@ -55,4 +55,5 @@ export const log = [
   { when: '10월', text: 'DACON 항만 선박 매칭. 0.936까지 올리고 폐기. 교훈은 장치로 남김.', to: '/how#leaderboard' },
   { when: '10월 22일 – 28일', text: 'PriceSignal. Open Agent Hackathon 2026 출품. 547개 중 122위로 미입상.', to: '/p/pricesignal' },
   { when: '11월 15일', text: 'Redline. AI 우왕톤에 1인 팀으로 출품한, AI 작업 기록을 원자료와 대조해 틀린 곳을 찾는 검수 연습 서비스(redline.parkmiyeong.com). 본선에는 못 감.' },
+  { when: '11월 22일 – 30일', text: 'Déjà Boo. Kiroween 2026 출품. AI 에이전트가 팀이 지운 코드를 되살리려 하면 git 기록의 이유를 보여 주며 막는 Kiro 확장. 결과는 2월 발표.', to: '/p/deja-boo' },
 ]
