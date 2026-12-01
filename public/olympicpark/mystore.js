@@ -439,7 +439,7 @@
     if (noRecord(s) && !(mo && mo.alive)) L.push(`<div class="mban warn"><b>한 달 넘게 기록이 없어요. 지금 영업 중이세요?</b><span><button class="cta2 sm" data-m="alive" data-v="영업 중이에요">영업 중이에요</button><button class="cta2 sm" data-m="alive" data-v="잠시 쉬고 있어요">잠시 쉬고 있어요</button><button class="cta2 sm" data-m="alive" data-v="문 닫았어요">문 닫았어요</button></span></div>`);
     if (appOf(s) && s.share.band && !(mo && mo.band)) L.push(`<div class="mban"><b>이번 달 매출 구간을 아직 안 골랐어요</b> <small>월 1회 · 운영팀에는 구간만 가요</small><button class="cta2 sm" data-m="v" data-v="k4">고르기</button></div>`);
     if (ui.msg) L.push(`<div class="mban ok">${ui.msg}</div>`);
-    L.push(`<p class="mhint">시연판 — 가게 · 바람 · 공연은 예시예요 · 막히면 오른쪽 아래 공원 도우미에게 · <button class="link" data-m="guide">사용법 한 장</button></p>`);
+    L.push(`<p class="mhint">시연판 — 가게 · 바람은 예시예요(공연 달력 · 출차는 실제 데이터) · 막히면 오른쪽 아래 공원 도우미에게 · <button class="link" data-m="guide">사용법 한 장</button></p>`);
     return L.join('');
   }
 
@@ -544,21 +544,23 @@
       <label class="chk"><input type="checkbox" data-m-in="ing.isNew" data-a="${a.id}"${ing.isNew ? ' checked' : ''}> 원래 메뉴에 없던 새 재료예요 <small>(새 재료 주문할 양을 계산해요)</small></label>
       <p class="mprep" id="mp-${a.id}">${prepLine(a)}</p>`;
   }
-  // 올림픽공원판: 시연용 예시 공연 달력(요일 → 공연). 실제 서비스는 공연 · 대관 정보 데이터로 채운다
-  const CAL = { 3: ['c2'], 5: ['c1'], 6: ['c1', 'c4'], 0: ['c3'] };
-  const showsOn = t => (CAL[wd(t)] || []).map(id => window.CONCERT && window.CONCERT.SHOWS.find(x => x.id === id)).filter(Boolean);
-  const endOf = x => window.CONCERT.add(x.start, x.run);
+  // 올림픽공원판 공연 달력: 작년 같은 날짜(2025)의 실제 공연 — 문화공공데이터광장 연계 데이터(data/shows2025.js, tools/build_shows2025.py)
+  const S25 = () => (window.SHOWS25 && window.SHOWS25.days) || [];
+  const d25 = t => '2025' + String(t).slice(4, 10);   // 'YYYY-MM-DD' → 2025-MM-DD
+  const showsOn = t => S25().filter(x => x.date === d25(t));
+  const endH = x => `${String(Math.min(24, +x.to.slice(0, 2) + 1)).padStart(2, '0')}:00`;
+  const nm = x => x.names.length > 1 ? `${x.names[0]} 외 ${x.names.length - 1}` : x.names[0];
   function concertDay(t) {
     const L = showsOn(t);
-    return L.length ? `<span class="tag demo">공연 있는 날</span> ${L.map(x => `${esc(x.hall)} ${esc(x.start)} 시작 · 종료 예상 ${endOf(x)}`).join(' / ')} — 종료 뒤 30분에 손님이 몰릴 수 있어요`
-      : '<span class="tag">공연 없는 날</span> 평소 판매 기준';
+    return L.length ? `<span class="tag real">작년 같은 날 공연 있음</span> ${L.map(x => `${esc(nm(x))} · ${x.from}~${endH(x)}쯤 · 관람객 ${x.aud.toLocaleString()}명`).join(' / ')} (2025 실제) — 끝난 뒤 30분 손님을 준비해요`
+      : '<span class="tag">작년 같은 날 공연 없음</span> 평소 판매 기준';
   }
   function calBox() {
     const now = new Date(); now.setHours(12, 0, 0, 0);
     const days = Array.from({ length: 7 }, (_, i) => ymd(new Date(now.getTime() + i * 864e5)));
-    return `<section class="ocard mcal"><div class="ohead"><h2>공연 달력 <span class="tag demo">시연용 예시</span></h2><p class="was">앞으로 7일 공원 공연과 종료 예상 시각 — 공연 있는 날은 종료 뒤 30분 손님을 준비해요.</p></div>
-      <ol class="mcald">${days.map(t => { const L = showsOn(t); return `<li class="${L.length ? 'on' : ''}"><b>${md(t)} ${WD[wd(t)]}</b>${L.length ? L.map(x => `<span>${esc(x.hall)}<small>${esc(x.start)} → ${endOf(x)}</small></span>`).join('') : '<span class="no">공연 없음</span>'}</li>`; }).join('')}</ol>
-      <p class="fine demo">공연 · 시각은 시연용 예시예요. 실제 서비스는 한국체육산업개발 공연 · 대관 정보로 채워요.</p></section>`;
+    return `<section class="ocard mcal"><div class="ohead"><h2>공연 달력 <span class="tag real">2025 실제 데이터</span></h2><p class="was">작년(2025) 같은 날짜의 올림픽공원 공연 · 시간 · 관람객 수 — 공연 있는 날은 끝난 뒤 30분 손님을 준비해요. 올해 일정은 공연 · 대관 정보가 연결되면 바뀌어요.</p></div>
+      <ol class="mcald">${days.map(t => { const L = showsOn(t); return `<li class="${L.length ? 'on' : ''}"><b>${md(t)} ${WD[wd(t)]}</b>${L.length ? L.map(x => `<span>${esc(nm(x))}<small>${x.from}~${endH(x)}쯤 · ${x.aud.toLocaleString()}명</small></span>`).join('') : '<span class="no">공연 없음</span>'}</li>`; }).join('')}</ol>
+      <p class="fine">출처: 문화공공데이터광장 「한국체육산업개발(주)_올림픽공원 2025 차량입출차, 공연, 날씨정보 등 연계 데이터」 — 시간대별 공연명 · 관람객 수. 시간은 공연이 걸린 시간대(1시간 단위)라 「쯤」이에요.</p></section>`;
   }
   function prepLine(a) {
     return `<span class="mcxday">${concertDay(prep(a).tm)}</span><br>` + prepLine0(a);

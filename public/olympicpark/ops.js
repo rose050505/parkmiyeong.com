@@ -179,12 +179,22 @@
         ${realChart(e, P)}
         <p class="fine">출처: ${esc(P.src)} ${P.rows.toLocaleString()}건을 이 컴퓨터에서 가공(tools/build_parking.py). 공연명은 「영문 공연정보」 파일에 그날 날짜로 적힌 것만. 2025 연계 데이터(공연명 · 날씨)로 공연별 예보를 만드는 것은 인증키 받는 중이라 아래 예보 표는 아직 예시예요.</p></section>`;
   }
+  function shows25Section() {
+    const S = window.SHOWS25; if (!S || !S.days.length) return '';
+    const top = S.days.slice().sort((a, b) => b.aud - a.aud).slice(0, 10);
+    const endH = x => `${String(Math.min(24, +x.to.slice(0, 2) + 1)).padStart(2, '0')}:00`;
+    const big = S.days.filter(x => x.aud >= 10000).length;
+    return `<section class="ocard"><div class="ohead"><h2>2025 공연 있는 날 · 관람객 — 실제 <span class="tag real">2025 실제 데이터</span></h2><p class="was">2025년 공연이 있던 날 <b>${S.nDays}일</b>, 그중 관람객 1만 명 넘는 날 <b>${big}일</b>. 관람객이 많은 날일수록 종료 뒤 출차가 몰리니 「30분 더」 안내를 먼저 걸어요.</p></div>
+      <div class="tblwrap"><table class="otable"><thead><tr><th>날짜</th><th>공연 시간대</th><th>관람객</th><th>공연</th></tr></thead><tbody>${top.map(x => `<tr><td>${x.date}</td><td>${x.from}~${endH(x)}쯤</td><td><b>${x.aud.toLocaleString()}명</b></td><td><small>${x.names.map(esc).join(' · ')}</small></td></tr>`).join('')}</tbody></table></div>
+      <p class="fine">출처: ${esc(S.src)} ${S.rows.toLocaleString()}건(시간대별) 가공. 이 API에는 2025 시간대별 공연명 · 관람객 수가 들어 있고 주차대수 · 날씨 칸은 비어 있어서, 출차 곡선은 위 2024년 7월 입출차 파일로 계산했어요.</p></section>`;
+  }
   function render() {
     const C = window.CONCERT; if (!C) return '<div class="owrap"><p>공연 데이터를 불러오지 못했어요.</p></div>';
     const sh = C.SHOWS.find(x => x.id === opx) || C.SHOWS[0];
     const rows = C.SHOWS.map(x => { const end = C.add(x.start, x.run); return `<tr class="${x.id === sh.id ? 'on' : ''}"><td><button class="link" data-opx="${x.id}">${esc(x.hall)}</button><br><small>${esc(x.kind)}</small></td><td>${esc(x.start)}</td><td><b>${end}</b></td>${x.lv.map(v => `<td><span class="oplv l${v}">${C.LV[v][0]}</span></td>`).join('')}</tr>`; }).join('');
     return `<div class="owrap wide"><div class="otop"><button class="back" data-p="map">← 지도로</button><p class="kick">공원 운영팀 표</p></div>
       ${realSection()}
+      ${shows25Section()}
       <section class="ocard"><div class="ohead"><h2>공연장별 출차 예보 <span class="tag demo">시연용 예시</span></h2><p class="was">공연장마다 종료 예상 시각과 출차 몰림 3단계. 몰림이 큰 공연은 종료 안내 방송 · 전광판에 「30분 더 — 주변 가게」 안내를 넣어요.</p></div>
         <div class="tblwrap"><table class="otable"><thead><tr><th>공연장</th><th>시작</th><th>종료 예상</th><th>직후</th><th>30분 뒤</th><th>60분 뒤</th></tr></thead><tbody>${rows}</tbody></table></div></section>
       <section class="ocard"><div class="ohead"><h2>${esc(sh.hall)} 출차 곡선 — 예보 vs 실제 <span class="tag demo">시연용 예시</span></h2><p class="was">공연이 끝난 뒤 15분마다 나간 차(출차 지수). 표의 공연장 이름을 누르면 바뀌어요.</p></div>
