@@ -15,13 +15,13 @@
   let sel = 'c1';
 
   // ---- 실제 데이터: 공공데이터포털 「올림픽공원 입출차 정보」 2024-07 (data/parking.js, tools/build_parking.py) ----
-  let rsel = 0;
+  let rsel = Math.max(0, ((window.PARK && window.PARK.evenings) || []).findIndex(e => e.shows.length));   // 처음엔 공연명이 확인된 저녁
   const hm = (start, k) => { const [h, m] = start.split(':').map(Number); const t = h * 60 + m + k * 15; return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
   function spark(e, P) {
     const W = 300, H = 70, n = e.bins.length, mx = Math.max(...e.bins, ...P.base) * 1.08;
     const x = i => 4 + i * (W - 8) / (n - 1), y = v => H - 14 - v / mx * (H - 20);
     const line = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-    const lab = [0, 8, 16, 23].map(i => `<text x="${x(i)}" y="${H - 2}" font-size="9" text-anchor="middle" fill="#6b7280">${hm(P.binStart, i)}</text>`).join('');
+    const lab = [0, 8, 16, 23].map(i => `<text x="${x(i)}" y="${H - 2}" font-size="9" text-anchor="${i ? (i === 23 ? 'end' : 'middle') : 'start'}" fill="#6b7280">${hm(P.binStart, i)}</text>`).join('');
     return `<svg viewBox="0 0 ${W} ${H}" class="cxspark" role="img" aria-label="${e.date} 저녁 15분별 출차"><path d="${line(P.base)}" fill="none" stroke="#9aa1ab" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${line(e.bins)}" fill="none" stroke="#d33a2c" stroke-width="2"/><circle cx="${x(e.p)}" cy="${y(e.bins[e.p])}" r="3" fill="#d33a2c"/>${lab}</svg>`;
   }
   function realHTML() {

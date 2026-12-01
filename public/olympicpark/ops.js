@@ -151,7 +151,7 @@
     </svg>
     <p class="oplg"><span><i style="background:#2456b8"></i>예보(예시)</span><span><i style="background:#e7742b"></i>실제(예시)</span><span><i style="background:#3aa66a;opacity:.4"></i>「30분 더」 안내 시간</span></p>`;
   }
-  let rsel = 0;
+  let rsel = Math.max(0, ((window.PARK && window.PARK.evenings) || []).findIndex(e => e.shows.length));
   document.addEventListener('click', e => { const b = e.target.closest('[data-opr]'); if (!b) return; rsel = +b.dataset.opr; rerender(); });
   function realChart(e, P) {
     const W = 560, H = 220, L = 40, B = 28, R = 26, Tp = 12, n = e.bins.length, VM = Math.max(...e.bins, ...P.base) * 1.08;
