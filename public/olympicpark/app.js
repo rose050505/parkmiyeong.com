@@ -175,8 +175,8 @@
   // ---------------- 지원 안내 (구글 애즈처럼 자리마다 하나씩) ----------------
   // 후보 = 동행 프로젝트 모집 2 + 확인한 지원사업. 백엔드가 붙으면 pickAd()만 서버 추천으로 바꾼다(청사진 §5).
   const ADS = [
-    { id: 'prog-owner', kind: 'prog', who: ['citizen', 'pre', 'open'], region: '동성로', act: 'owner', title: SEED.program.owner.title, sub: SEED.program.owner.sub, tag: SEED.program.owner.tag },
-    { id: 'prog-student', kind: 'prog', who: ['student', 'citizen'], region: '동성로', act: 'student', title: SEED.program.student.title, sub: SEED.program.student.sub, tag: SEED.program.student.tag },
+    { id: 'prog-owner', kind: 'prog', who: ['citizen', 'pre', 'open'], region: '올림픽공원 주변', act: 'owner', title: SEED.program.owner.title, sub: SEED.program.owner.sub, tag: SEED.program.owner.tag },
+    { id: 'prog-student', kind: 'prog', who: ['student', 'citizen'], region: '올림픽공원 주변', act: 'student', title: SEED.program.student.title, sub: SEED.program.student.sub, tag: SEED.program.student.tag },
   ].concat(SUP.list.map(x => ({ id: x.id, kind: 'sup', who: x.who, region: x.region, closed: x.closed, needCheck: x.needCheck, url: x.url, title: x.name, sub: x.org + ' · ' + x.what })));
   const shown = {}, lastAd = {};
   // 점수: 지금 화면(ctx) · 역할 · 지역 · 마감 · 이번 방문에 몇 번 봤나. 이유도 같이 돌려준다.
@@ -197,7 +197,7 @@
       if (ctx === 'space' && a.kind === 'sup' && a.who.includes('pre')) { sc += 3; why.push('이 자리에서 창업할 때 받을 수 있어서'); }
       if (ctx === 'home' && a.kind === 'prog') { sc += 2; why.push('1기 사전 신청을 받고 있어서'); }
       if (ctx === 'student' && a.id === 'sinsa') { sc += 4; why.push('창업을 꿈꾸는 학생이라면 볼 만해서'); }
-      if (a.region === '대구 동성로' || a.region === '동성로') { sc += 2; why.push('동성로 지도를 보고 있어서'); }
+      if (a.region === '올림픽공원 주변' || a.region === '올림픽공원 주변') { sc += 2; why.push('올림픽공원 주변 지도를 보고 있어서'); }
       if (a.closed) sc -= 6;
       if (a.needCheck) sc -= 0.5;
       sc -= 1.6 * (shown[a.id] || 0);
@@ -206,11 +206,11 @@
     if (best && lastAd[slot] !== best.a.id) { shown[best.a.id] = (shown[best.a.id] || 0) + 1; lastAd[slot] = best.a.id; }
     return best;
   }
-  function adHTML(ctx, slot, exclude) { return '';   // 올림픽공원판: 대구 지원 안내 띠는 끔
+  function adHTML(ctx, slot, exclude) { return '';   // 올림픽공원판: 지원 안내 띠는 끔
   }
   function adHTML_old(ctx, slot, exclude) {
     const b = pickAd(ctx, slot, exclude); if (!b) return '';
-    const a = b.a, why = [...new Set(b.why)].slice(0, 2).join(' · ') || '동성로 사람들이 많이 보는 안내라서';
+    const a = b.a, why = [...new Set(b.why)].slice(0, 2).join(' · ') || '올림픽공원 주변 사람들이 많이 보는 안내라서';
     const body = `<span class="nk">${a.kind === 'prog' ? esc(a.tag) : '지원 안내'}${a.closed ? ' · <em>마감</em>' : ''}${a.needCheck ? ' · 공고 확인 필요' : ''}</span><b>${esc(a.title)}</b><small>${esc(a.sub)}</small>`;
     const main = a.url ? `<a class="adbody" href="${esc(a.url)}" target="_blank" rel="noopener">${body}</a>` : `<button class="adbody" data-act="${a.act}">${body}</button>`;
     return `<div class="ad ad-${a.kind}" data-ad="${esc(a.id)}">${main}<details class="adwhy"><summary aria-label="왜 이 안내가 보이나요">ⓘ</summary><p>${esc(why)} 보여요. 공공 지원사업과 동행 프로젝트만 띄우고 상업 광고는 받지 않아요.${a.kind === 'sup' ? ` (${esc(SUP.checked)} 확인 · 최종 자격은 공고 기관 판단)` : ''}</p></details></div>`;

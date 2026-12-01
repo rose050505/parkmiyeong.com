@@ -23,7 +23,7 @@
   const bigCat = t => CAT.find(([, re]) => re.test(t))[0];
   const tokens = t => t.replace(/[^가-힣a-zA-Z0-9 ]/g, ' ').split(/\s+/).map(w => w.replace(/(집|가게|전문점|매장)$/, '')).filter(w => w.length >= 2);
   // 흔한 말(카페 · 1인 · 전문 …)만 겹친 것은 같은 의견으로 보지 않는다(「디저트 카페」가 「보드게임 카페」에 붙던 문제). 흔한 말뿐이면 그대로 씀
-  const COMMON = new Set(['카페', '1인', '전문', '가게', '맛집', '작은', '조용한', '동성로', '대구', '바', '샵', '숍', '하우스', '스토어', '느낌', '분위기', '가성비', '저렴한', '혼자']);
+  const COMMON = new Set(['카페', '1인', '전문', '가게', '맛집', '작은', '조용한', '올림픽공원 주변', '대구', '바', '샵', '숍', '하우스', '스토어', '느낌', '분위기', '가성비', '저렴한', '혼자']);
   const split = k => { for (const c of COMMON) if (k.length > c.length + 1 && k.endsWith(c)) return [k.slice(0, -c.length), c]; return [k]; };   // 「디저트카페」 → 디저트 + 카페
   const wishMatch = (item, w) => { const all = tokens(item).flatMap(split), tk = all.filter(k => !COMMON.has(k)), hay = (w.title + ' ' + w.why).replace(/\s+/g, ''); return (tk.length ? tk : all).some(k => hay.includes(k)); };
   function around(pt, cat) {
@@ -46,7 +46,7 @@
     problem(trouble, story, item) {
       const T = {
         '고객 관리': { one: '처음 온 손님이 다시 오지 않는다', why: ['다시 올 이유(적립 · 신메뉴 알림)가 없음', '첫 방문 경험(대기 · 응대)이 기억에 안 남음', '단골이 누구인지 기록이 없음'], check: ['한 달 재방문 손님 비율', '요일 · 시간대별 손님 수'] },
-        '홍보': { one: '가게가 있는 걸 동성로 사람들이 모른다', why: ['지도 앱 · SNS 정보가 비어 있거나 오래됨', '간판 · 입구에서 무엇을 파는지 안 보임', '주변 가게와 다른 점이 말로 정리 안 됨'], check: ['지도 앱 조회 · 길찾기 수', '처음 온 손님이 어떻게 알고 왔는지'] },
+        '홍보': { one: '가게가 있는 걸 올림픽공원 주변 사람들이 모른다', why: ['지도 앱 · SNS 정보가 비어 있거나 오래됨', '간판 · 입구에서 무엇을 파는지 안 보임', '주변 가게와 다른 점이 말로 정리 안 됨'], check: ['지도 앱 조회 · 길찾기 수', '처음 온 손님이 어떻게 알고 왔는지'] },
         '매출': { one: '손님 수에 비해 매출이 오르지 않는다', why: ['잘 팔리는 메뉴와 남는 메뉴가 다름', '객단가를 올릴 세트 · 추가 메뉴가 없음', '한가한 시간대가 길다'], check: ['메뉴별 판매량 · 원가율', '시간대별 매출'] },
         '재고': { one: '재료가 남거나 모자라서 버리는 게 많다', why: ['발주를 감으로 함', '요일별 판매 차이를 반영 못 함', '유통기한 관리 기록이 없음'], check: ['주간 폐기량', '요일별 판매량'] },
         '기타': { one: '가게 운영에서 반복되는 어려움을 정리해야 한다', why: ['문제가 여러 개 섞여 있음', '기록이 없어 원인을 고르기 어려움', '도움받을 곳을 모름'], check: ['가장 자주 생기는 상황', '그때 잃는 시간 · 돈'] },
@@ -210,7 +210,7 @@
       <form id="oform" novalidate>
         <label class="ofl">${o.status === 'pre' ? '개업 예정 시기' : '가게를 연 지'}<select name="when">${(o.status === 'pre' ? ['3개월 안', '6개월 안', '1년 안'] : ['1년 미만', '1~3년', '3년 이상']).map(v => `<option${a.when === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
         <fieldset class="ofs"><legend>시범 지원금을 쓰고 싶은 곳 <small>(여러 개)</small></legend><div class="ochips">${uses.map(u => `<label><input type="checkbox" name="use" value="${u}"${(a.use || []).includes(u) ? ' checked' : ''}><span>${u}</span></label>`).join('')}</div></fieldset>
-        <label class="ofl">학생 팀에게 한마디<textarea name="msg" rows="2" maxlength="200" placeholder="예: 동성로에 학생들이 편하게 오는 가게를 같이 만들고 싶어요">${esc(a.msg || '')}</textarea></label>
+        <label class="ofl">학생 팀에게 한마디<textarea name="msg" rows="2" maxlength="200" placeholder="예: 올림픽공원 주변에 학생들이 편하게 오는 가게를 같이 만들고 싶어요">${esc(a.msg || '')}</textarea></label>
         <label class="agree"><input type="checkbox" name="track"${a.track ? ' checked' : ''}> 개업 뒤 6 · 12개월 [가정] 영업 여부와 매출 범위를 운영단과 공유해요 <small>(효과 비교에 씀 · 필수)</small></label>
         <label class="agree"><input type="checkbox" name="handover"${a.handover ? ' checked' : ''}> 학생 팀 결과물(원본 파일 · 사용법)을 인수인계 받아 계속 써요 <small>(필수)</small></label>
         <p class="err" id="oerr" hidden></p>
@@ -223,7 +223,7 @@
     const tl = [['접수', true], ['운영단 심사 (시 + 지역 대학)', !!r], [r === 'no' ? '다음 기회' : '선정 → 학생 모집', r === 'yes'], ['팀 구성 · 한 학기', false]];
     return `<section class="ocard"><div class="ohead"><p class="kick">진행 상태</p><h2>${esc(o.item)} @ ${esc(placeName(o))}</h2></div>
       <ol class="tl">${tl.map(([t, d], i) => `<li class="${d ? 'done' : i === tl.findIndex(x => !x[1]) ? 'now' : ''}">${esc(t)}</li>`).join('')}</ol>
-      ${!r ? `<p class="was">지원서가 접수됐어요. 운영단(대구시 + 지역 대학)이 준비 정도 · 이 자리 시민 의견 수(공감 포함) · 과제 적합성을 봐요.</p>${A.hasRole('ops') ? `<div class="onav"><button class="cta2" data-o="opsres" data-v="no">운영단 처리: 다음 기회</button><button class="cta2" data-o="opsgo">운영단 표에서 점수 매기기</button><button class="cta" data-o="opsres" data-v="yes">운영단 처리: 선정</button></div>` : '<p class="fine">운영단 심사 중이에요 — 운영단 표에서 처리되면 여기 진행 상태가 바뀌어요.</p>'}` : ''}
+      ${!r ? `<p class="was">지원서가 접수됐어요. 운영단(공원 운영팀)이 준비 정도 · 이 자리 시민 의견 수(공감 포함) · 과제 적합성을 봐요.</p>${A.hasRole('ops') ? `<div class="onav"><button class="cta2" data-o="opsres" data-v="no">운영단 처리: 다음 기회</button><button class="cta2" data-o="opsgo">운영단 표에서 점수 매기기</button><button class="cta" data-o="opsres" data-v="yes">운영단 처리: 선정</button></div>` : '<p class="fine">운영단 심사 중이에요 — 운영단 표에서 처리되면 여기 진행 상태가 바뀌어요.</p>'}` : ''}
       ${r === 'yes' ? `<div class="okpost"><p class="kick">선정! 학생 모집 공고가 올라갔어요</p><h3>[동행 프로젝트 1기] ${esc(o.item)} @ ${esc(placeName(o))}</h3>
         <ul>${n.map(t => `<li><b>${esc(t.t)}</b> — ${esc(t.major)} · ${t.wk}주 · ${esc(t.out)}</li>`).join('')}</ul>
         <p class="fine">대학생 입구 「과제 둘러보기」에 뜨고, 관심 직무가 맞는 학생에게 알림이 가요 [제안]. 선발은 운영단 → 사장님 면담 순서예요.</p>

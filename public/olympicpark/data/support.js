@@ -16,9 +16,9 @@ window.SUP = {
       who: ['pre'], whyNot: { open: '예비창업자 대상 — 이미 영업 중이면 해당 안 됨' },
       check: '모집 시기 · 선발 조건 · 자금 규모를 공고 원문으로', when: 'before', needCheck: true,
       url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?schPblancDiv=02', src: '기업마당 공고 모음에서 찾기 (원문 미확인)' },
-    { id: 'dsr', name: '동성로 상권활성화사업', org: '대구시 · 중구 (2024~2028)',
-      target: '동성로 상권 — 이 자리가 대상 구역인지 [확인 필요]', what: '예비 창업자 컨설팅 · 빈 점포 팝업(2025~)',
-      amount: '공고 확인 — 사업 전체 60억 원은 개인 지원금이 아님', period: '세부 사업별 공고 확인', closed: false, region: '대구 동성로',
+    { id: 'dsr', name: '주변 상권 지원사업', org: '지자체 (예시)',
+      target: '올림픽공원 주변 상권 — 이 자리가 대상 구역인지 [확인 필요]', what: '예비 창업자 컨설팅 · 빈 점포 팝업(2025~)',
+      amount: '공고 확인 — 사업 전체 60억 원은 개인 지원금이 아님', period: '세부 사업별 공고 확인', closed: false, region: '올림픽공원 주변',
       who: ['pre', 'open'], check: '대상 구역 경계 · 세부 사업 모집 공고', when: 'before', needCheck: true,
       url: 'https://kbmaeil.com/article/20250527500475', src: '경북매일 25-05-27 보도' }
   ],

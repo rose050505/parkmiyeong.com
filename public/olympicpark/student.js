@@ -55,7 +55,7 @@
       const g = groupOf(r.major);
       const Q = {
         '경영 · 기획': ['이 가게의 손님이 누구라고 생각해요? 한 학기 안에 어떻게 확인할래요?', '사장님께 학기 뒤에도 남길 결과물 하나를 고른다면 무엇이고, 왜인가요?'],
-        '마케팅 · 콘텐츠': ['이 가게를 동성로 사람들이 처음 알게 되는 장면을 하나 그려 주세요.', '콘텐츠를 학기 뒤 사장님 혼자서도 이어 가게 하려면 무엇을 남길래요?'],
+        '마케팅 · 콘텐츠': ['이 가게를 올림픽공원 주변 사람들이 처음 알게 되는 장면을 하나 그려 주세요.', '콘텐츠를 학기 뒤 사장님 혼자서도 이어 가게 하려면 무엇을 남길래요?'],
         '디자인 · 공간': ['이 가게의 첫인상을 세 단어로 정한다면? 그 이유는요?', '예산이 적을 때 가장 먼저 바꿀 한 곳은 어디인가요?'],
         '데이터 · IT': ['사장님이 매일 1분 안에 적을 수 있는 기록은 무엇일까요?', '그 기록으로 한 달 뒤 사장님께 보여 줄 숫자 하나는요?'],
         '식품 · 메뉴': ['이 가게의 대표 메뉴 하나를 정한다면? 가격은 어떻게 정할래요?', '원가가 오를 때 메뉴를 지키는 방법 하나를 적어 주세요.'],
@@ -104,8 +104,8 @@
   }
   function s1() {
     const s = S(), L = posts().filter(p => !s.filter || groupsOfPost(p).includes(s.filter));
-    return `<section class="oq hero"><h2>동성로 가게의 개업 준비와 첫 운영을, 한 학기 동안 돕기</h2>
-        <div class="gets"><div><b>장학금</b><small>참여 학생 지원</small></div><div><b>전공 학점</b><small>지역 대학 연계 교과 · 대구 앵커사업(옛 RISE)</small></div><div><b>실무 경력</b><small>경력 카드로 남음</small></div></div>
+    return `<section class="oq hero"><h2>올림픽공원 주변 가게의 개업 준비와 첫 운영을, 한 학기 동안 돕기</h2>
+        <div class="gets"><div><b>장학금</b><small>참여 학생 지원</small></div><div><b>전공 학점</b><small>지역 대학 연계 교과 · 지역 연계 사업(옛 RISE)</small></div><div><b>실무 경력</b><small>경력 카드로 남음</small></div></div>
         <p class="was">4인 팀 + 지도교수 · 16주 · 사장님 가게의 실제 과제. 알바가 아니라 내 직무 경력이 돼요.</p></section>
       ${recoFirst(s)}
       <section class="oq"><h3>올라온 과제 <small>로그인 없이 볼 수 있어요</small></h3>
@@ -153,10 +153,10 @@
     const at = { sent: 1, pass: 2, met: 3, team: 4, run: 5 }[k] || 1;
     return `<section class="ocard"><div class="ohead"><p class="kick">진행 상태</p><h2>${esc(r.t)} <small>@ ${esc(p.item)}</small></h2></div>
       <ol class="tl">${order.map((t, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}">${t}</li>`).join('')}</ol>
-      ${k === 'drop' ? `<div class="okpost no"><p class="kick">이번에는 선발되지 않았어요</p><p>같은 연계 교과 안의 공동 과제(동성로 상권 조사)로 참여할 수 있고, 다음 학기에 우선 검토해요.</p></div>` : ''}
+      ${k === 'drop' ? `<div class="okpost no"><p class="kick">이번에는 선발되지 않았어요</p><p>같은 연계 교과 안의 공동 과제(올림픽공원 주변 상권 조사)로 참여할 수 있고, 다음 학기에 우선 검토해요.</p></div>` : ''}
       ${k === 'run' ? `<div class="okpost"><p class="kick">한 학기 진행 중</p><ul><li>1~4주: 현장 파악 · 사장님 인터뷰</li><li>5~8주: 결과물 1차 → <b>8주 중간 점검</b>(지도교수 · 운영단)</li><li>9~14주: 실행 · 고치기${p.kind === 'open' ? ' — 사장님 「내 가게」에서 <b>근처 의견에 답 1~2개</b> 올리기(초안은 학생 팀, 올리기는 사장님) · 답한 메뉴 기록 양식' : ' — 개업하면 「내 가게」에서 근처 의견에 답 1~2개'}</li><li>15~16주: 인수인계 — <b>체크 4개</b>(학생과 첫 답 올림 · 기록 2주 [가정] · 사장님 혼자 답 1개 · 사용법 한 장, 사장님 「내 가게 → 학생 팀」과 같은 값) · 평가</li></ul>
         ${ownerStore ? `<p class="fine">이 가게 인수인계 체크 ${ownerStore.team.checks.filter(Boolean).length} / 4${ownerStore.team.handedAt ? ' · 끝남' : ''} · <button class="link" data-act="mystore">내 가게 함께 쓰기 →</button></p>` : ''}</div>` : ''}
-      ${k === 'sent' ? `<p class="was">운영단(대구시 + 지역 대학)이 선발해요. 결과가 나오면 여기 진행 상태가 바뀌어요.</p>` : ''}
+      ${k === 'sent' ? `<p class="was">운영단(공원 운영팀)이 선발해요. 결과가 나오면 여기 진행 상태가 바뀌어요.</p>` : ''}
       ${k === 'met' ? `<p class="was">운영단이 가게마다 4인 팀과 지도교수를 짜는 중이에요.</p>` : ''}
       <div class="onav">${{ sent: ops ? `<button class="cta2" data-s="ops" data-v="drop">운영단 처리: 이번엔 아님</button><button class="cta" data-s="ops" data-v="pass">운영단 처리: 선발</button>` : '', pass: `<span></span><button class="cta" data-s="st" data-v="met">면담 완료</button>`, met: ops ? `<span></span><button class="cta" data-act="ops">운영단 표에서 팀 짜기 →</button>` : '', team: `<span></span><button class="cta" data-s="st" data-v="run">학기 시작</button>`, run: `<span></span><button class="cta" data-s="go5">학기 끝 → 경력 카드</button>`, drop: `<button class="cta2" data-s="reset">다른 과제 보기</button><span></span>` }[k] || ''}</div>
       </section>`;
@@ -165,7 +165,7 @@
   function s5() {
     const s = S(), tp = teamPost(), p = tp || P(s.sel), r = (tp ? p.roles[slotOf()] : null) || P(s.sel).roles[s.role], pf = s.prof;
     return `<section class="ccard">
-        <p class="ck">같이가게 · 동행 프로젝트 1기 · 직무 경력 카드</p>
+        <p class="ck">공연 끝, 30분 더 1기 · 직무 경력 카드</p>
         <h2>${esc(r.t)}</h2>
         <p class="cw">${esc(p.item)} @ ${esc(where(p))} · 한 학기 16주 · 4인 팀 + 지도교수</p>
         <dl><dt>이름</dt><dd>${esc(st.user ? st.user.name : '')} · ${esc(pf.school)} ${esc(pf.major)}</dd>

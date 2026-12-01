@@ -674,8 +674,10 @@
     </div>`;
   }
   function rightCol(c, s) {
-    return `<section class="mcol"><h3>공연 날 손님 흐름 <span class="tag demo">실제 서비스</span></h3>
-      <p class="fine">실제 서비스에서는 공연이 끝난 뒤 30 · 60분 출차 예보와 우리 가게 「바람 보고 온 손님」 기록을 나란히 보여 줘요. 시연판에는 숫자를 넣지 않았어요(지어낸 숫자를 보여 주지 않으려고).</p></section>`;
+    const P = window.PARK, v = P && P.avgStage;
+    return `<section class="mcol"><h3>공연 날 손님 흐름 <span class="tag real">실제 데이터 · 2024년 7월</span></h3>
+      ${v ? `<p class="mq">공연 있는 저녁 ${P.evenings.length}일 평균 · 15분 출차</p><p>정점 <b>${v[0]}대</b> → 30분 뒤 <b>${v[1]}대</b> → 60분 뒤 <b>${v[2]}대</b></p>
+      <p class="fine">출차 정점 전후 30~60분이 「30분 더」 손님이 오는 시간이에요. 출처: 공공데이터포털 「올림픽공원 입출차 정보」(동2 · 남2 · 북2문). 우리 가게 손님 수와 견주는 건 「바람 보고 온 손님」 기록이 쌓이면 보여 줘요.</p>` : '<p class="fine">출차 데이터를 불러오지 못했어요.</p>'}</section>`;
   }
 
   function k1(c, s) {
@@ -974,7 +976,7 @@
         if (ok !== kakao.maps.services.Status.OK || !r.length) return local();
         const x = +r[0].x, y = +r[0].y;
         if (!mini.inside(x, y)) return A.toast('올림픽공원 주변 범위 밖 주소예요');
-        mini.setPt(+x.toFixed(6), +y.toFixed(6), (r[0].road_address ? r[0].road_address.address_name : r[0].address_name).replace(/^대구 중구 /, '')); mini.focus({ x, y });
+        mini.setPt(+x.toFixed(6), +y.toFixed(6), (r[0].road_address ? r[0].road_address.address_name : r[0].address_name).replace(/^/, '')); mini.focus({ x, y });
       });
     } else local();
   }

@@ -193,9 +193,9 @@
     </div>`;
   }
   function render_old() {
-    if (!A.hasRole('ops')) return `<div class="owrap"><div class="otop"><button class="back" data-p="map">← 지도로</button><p class="kick">운영팀 표</p></div><section class="ocard"><h2>운영팀 회원만 볼 수 있어요</h2><p class="was">대구시 + 지역 대학 운영팀 계정으로 로그인해 주세요(회원 역할 「운영팀」).</p></section></div>`;
+    if (!A.hasRole('ops')) return `<div class="owrap"><div class="otop"><button class="back" data-p="map">← 지도로</button><p class="kick">운영팀 표</p></div><section class="ocard"><h2>운영팀 회원만 볼 수 있어요</h2><p class="was">공원 운영팀 운영팀 계정으로 로그인해 주세요(회원 역할 「운영팀」).</p></section></div>`;
     const body = { owner: tOwner, student: tStudent, team: tTeam, track: tTrack }[tab]();
-    return `<div class="owrap wide"><div class="otop"><button class="back" data-p="map">← 지도로</button><p class="kick">운영팀 표 · 동행 프로젝트 1기 (대구시 + 지역 대학)</p>
+    return `<div class="owrap wide"><div class="otop"><button class="back" data-p="map">← 지도로</button><p class="kick">운영팀 표 · 동행 프로젝트 1기 (공원 운영팀)</p>
       <div class="ptabs">${TABS.map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" data-p="tab" data-v="${k}">${t}<small>${{ owner: ownerApps().filter(a => !a.result).length, student: stuApps().filter(a => a.status === 'sent').length, team: ownerApps().filter(a => a.result === 'yes' && !(st.teams[a.id] || {}).at).length, track: '' }[k] || ''}</small></button>`).join('')}</div></div>
       ${body}</div>`;
   }
