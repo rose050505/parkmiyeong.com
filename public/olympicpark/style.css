@@ -803,8 +803,8 @@ body.work-open .work { padding-bottom: 110px; }
 
 /* 올림픽공원판 — 오늘 공연 */
 .tag.demo { background: #fff3d6; color: #8a5a00; }
-.cx { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 12px 0; background: #fff; }
-.cx h3 { margin: 0 0 8px; }
+section.cx { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 12px 0; background: #fff; }
+section.cx h3 { margin: 0 0 8px; }
 .cxpick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cxpick button { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 7px 9px; cursor: pointer; min-width: 0; }
 .cxpick button b { display: block; font-size: 13px; }
@@ -844,3 +844,9 @@ body.work-open .work { padding-bottom: 110px; }
 .oplv { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
 .oplv.l0 { background: #e4f5ea; color: #1e7a45; } .oplv.l1 { background: #fff4cc; color: #8a6a00; } .oplv.l2 { background: #fde6d6; color: #b4531a; } .oplv.l3 { background: #fbdcd8; color: #a3271b; }
 .otable tr.on td { background: #eef4ff; }
+section.cx.real { border-color: #9cc3a9; background: #fbfffc; }
+.tag.real { background: #e4f5ea; color: #1e7a45; }
+.cxdays { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+.cxdays button { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.cxdays button.on { border-color: #1e7a45; background: #e4f5ea; font-weight: 700; }
+.cxspark { width: 100%; height: auto; display: block; margin-top: 6px; }
