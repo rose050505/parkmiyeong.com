@@ -1,1 +1,1 @@
-window.KAKAO_JS_KEY = "17aa2f7f7ed851f8b005574451d7c5ac";
+window.KAKAO_JS_KEY = "c7e569235c86f2c8e546568ea03930c9";
