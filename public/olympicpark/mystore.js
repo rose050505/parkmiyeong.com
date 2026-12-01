@@ -472,7 +472,7 @@
       ${trialFields(d, wid)}
       <p class="err" id="k2err-${wid}" hidden></p>
       <p class="fine">가격 · 할인은 가게 설정의 「가격 · 행사」에 적은 것만 쓸 수 있어요. 연락처 · 링크 · 다른 가게를 깎아내리는 말은 올라가지 않아요. 답을 올려도 바람은 닫히지 않아요.</p>
-      <div class="k2nav"><button class="cta2 sm" data-m="close2">닫기</button><button class="cta2 sm" data-m="redraft" data-w="${wid}"${ui.busy['d' + wid] ? ' disabled' : ''}>AI 초안 다시 받기</button>
+      <div class="k2nav"><button class="cta2 sm" data-m="close2">닫기</button><button class="cta2 sm" data-m="redraft" data-w="${wid}"${ui.busy['d' + wid] ? ' disabled' : ''}>기본 초안 다시 쓰기</button>
         ${owner ? `<button class="cta sm" data-m="post" data-w="${wid}">${mine ? '고친 답 올리기' : '이 바람에 답 올리기'}</button>` : '<small class="fine">올리기는 사장님만 해요 — 초안은 저장돼요</small>'}</div></div>`;
   }
 
@@ -679,7 +679,7 @@
     const P = window.PARK, v = P && P.avgStage;
     return `<section class="mcol"><h3>공연 날 손님 흐름 <span class="tag real">실제 데이터 · 2024년 7월</span></h3>
       ${v ? `<p class="mq">공연 있는 저녁 ${P.evenings.length}일 평균 · 15분 출차</p><p>정점 <b>${v[0]}대</b> → 30분 뒤 <b>${v[1]}대</b> → 60분 뒤 <b>${v[2]}대</b></p>
-      <p class="fine">출차 정점 전후 30~60분이 「30분 더」 손님이 오는 시간이에요. 출처: 공공데이터포털 올림픽공원 입출차 정보(동2문, 남2문, 북2문). 우리 가게 손님 수와 견주는 건 「바람 보고 온 손님」 기록이 쌓이면 보여 줘요.</p>` : '<p class="fine">출차 데이터를 불러오지 못했어요.</p>'}</section>`;
+      <p class="fine">정점 뒤 30~60분이 손님이 들르는 시간이에요. 출처: 공공데이터포털 올림픽공원 입출차 정보(동2문, 남2문, 북2문). 우리 가게 손님 수와 견주는 건 「바람 보고 온 손님」 기록이 쌓이면 보여 줘요.</p>` : '<p class="fine">출차 데이터를 불러오지 못했어요.</p>'}</section>`;
   }
 
   function k1(c, s) {
@@ -747,15 +747,15 @@
   }
 
   // 과제 1-2 ② 「도입하고 계속 쓰게」: 쓰는 법 · 비용 · 교육 · 막힐 때 (설계서 §8)
-  const helpCard = s => `<section class="mhelp"><div><b>쓰는 법</b><ol><li>근처 바람에 「우리 가게에서 해 볼게요」라고 답해요</li><li>알림을 받은 손님이 가게에서 화면을 보여 주면 확인해요</li><li>답한 메뉴를 하루 한 줄 적어요 — 분기마다 상권 변화도 와요</li></ol></div>
-      <div><b>비용과 교육</b><p>주변 가게는 무료로 써요 [제안]. 처음 설정은 공원 운영팀이 한 번 같이 해요.</p></div>
+  const helpCard = s => `<section class="mhelp"><div><b>쓰는 법</b><ol><li>근처 바람에 「우리 가게에서 해 볼게요」라고 답해요</li><li>알림을 받은 손님이 가게에서 화면을 보여 주면 확인해요</li><li>답한 메뉴를 하루 한 줄 적어요</li></ol></div>
+      <div><b>비용과 교육</b><p>주변 가게는 무료로 써요. 처음 설정은 공원 운영팀이 한 번 같이 해요.</p></div>
       <div><b>막히면</b><p>오른쪽 아래 공원 도우미에게 물어보세요. 기록이 한 달 넘게 끊기면 「지금 영업 중이세요?」를 먼저 여쭤봐요. <button class="link" data-m="guide">사용법 한 장</button></p></div></section>`;
   const guideHTML = () => `<div class="guide"><h3>「내 가게」 사용법 한 장</h3><ol>
       <li><b>가게 설정</b> — 가게 이름 · 업종 · 메뉴 3개 이상 · 지도에서 위치. 가격 · 행사와 첫 방문 혜택은 여기에 적은 것만 답글에 쓸 수 있어요.</li>
       <li><b>근처 바람에 답하기</b> — 가게 150m(없으면 300m) 안 관람객 바람을 보고 [답하기]. AI가 「채울 수 있나 · 메뉴 · 답글」 초안을 내면 고쳐서 올려요. 연락처 · 링크 · 남 깎아내리는 말은 안 올라가요.</li>
       <li><b>손님 확인</b> — 알림을 받은 관람객이 「가게에서 이 화면 보여 주기」를 보여 주면 그 화면의 [사장님 확인]을 누르거나 답한 메뉴 카드의 [＋]를 눌러요.</li>
       <li><b>하루 한 줄</b> — 판매 수 · 품절. 판매한 날이 3일 넘으면 내일 준비량이 나와요. 안 팔리면 「끝남」으로 접어요(관람객에게 「끝났어요」).</li>
-      <li><b>상권 변화</b> — 분기마다 가게 100m 안 같은 업종 · 사라진 업소 · 근처 가게 자리이 바뀌어요. 근처 관람객 바람에도 답할 수 있어요.</li>
+      <li><b>공연 날 손님 흐름</b> — 공연 있는 저녁의 실제 출차 흐름을 보고 손님이 들를 때를 가늠해요.</li>
       <li><b>이번 달 확인</b> — 참여 가게는 달마다 매출 구간을 골라요. 운영팀에는 구간과 횟수만 가요.</li></ol>
       <button class="cta" data-act="printguide">인쇄하기</button></div>`;
   function render() {

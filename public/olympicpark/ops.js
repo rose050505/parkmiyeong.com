@@ -172,7 +172,7 @@
   function realSection() {
     const P = window.PARK; if (!P || !P.evenings.length) return '';
     const e = P.evenings[rsel] || P.evenings[0];
-    const rows = P.evenings.map((x, i) => `<tr class="${i === rsel ? 'on' : ''}"><td><button class="link" data-opr="${i}">${x.date} (${x.wd})</button>${x.shows.length ? `<br><small>${x.shows.map(esc).join(', ')}</small>` : ''}</td><td><b>${x.peakAt}</b></td>${x.stage.map(v => `<td>${v}대</td>`).join('')}</tr>`).join('');
+    const rows = P.evenings.map((x, i) => `<tr class="${i === rsel ? 'on' : ''}"><td><button class="link" data-opr="${i}">${x.date} (${x.wd})</button>${x.shows.length ? `<br><small>${esc(x.shows[0])}${x.shows.length > 1 ? ` 외 ${x.shows.length - 1}` : ''}</small>` : ''}</td><td><b>${x.peakAt}</b></td>${x.stage.map(v => `<td>${v}대</td>`).join('')}</tr>`).join('');
     return `<section class="ocard"><div class="ohead"><h2>공연 있는 저녁 출차 — 실제 <span class="tag real">2024년 7월 실제 데이터</span></h2><p class="was">저녁 15분 출차 정점이 그달 중앙값(${P.medPeak}대)의 1.4배 이상인 날. 날짜를 누르면 아래 곡선이 바뀌어요.</p></div>
         <div class="tblwrap"><table class="otable"><thead><tr><th>날짜</th><th>출차 정점</th><th>정점 15분</th><th>30분 뒤 15분</th><th>60분 뒤 15분</th></tr></thead><tbody>${rows}</tbody></table></div>
         <h3 style="margin:14px 0 4px">${e.date} (${e.wd}) 18~24시 15분별 출차</h3>
@@ -185,7 +185,7 @@
     const endH = x => `${String(Math.min(24, +x.to.slice(0, 2) + 1)).padStart(2, '0')}:00`;
     const big = S.days.filter(x => x.aud >= 10000).length;
     return `<section class="ocard"><div class="ohead"><h2>2025 공연 있는 날 · 관람객 — 실제 <span class="tag real">2025 실제 데이터</span></h2><p class="was">2025년 공연이 있던 날 <b>${S.nDays}일</b>, 그중 관람객 1만 명 넘는 날 <b>${big}일</b>. 관람객이 많은 날일수록 종료 뒤 출차가 몰리니 주변 가게 안내를 먼저 걸어요.</p></div>
-      <div class="tblwrap"><table class="otable"><thead><tr><th>날짜</th><th>공연 시간대</th><th>관람객</th><th>공연</th></tr></thead><tbody>${top.map(x => `<tr><td>${x.date}</td><td>${x.from}~${endH(x)}쯤</td><td><b>${x.aud.toLocaleString()}명</b></td><td><small>${x.names.map(esc).join(' · ')}</small></td></tr>`).join('')}</tbody></table></div>
+      <div class="tblwrap"><table class="otable"><thead><tr><th>날짜</th><th>공연 시간대</th><th>관람객</th><th>공연</th></tr></thead><tbody>${top.map(x => `<tr><td>${x.date}</td><td>${x.from}~${endH(x)}쯤</td><td><b>${x.aud.toLocaleString()}명</b></td><td><small>${esc(x.names[0])}${x.names.length > 1 ? ` 외 ${x.names.length - 1}` : ''}</small></td></tr>`).join('')}</tbody></table></div>
       <p class="fine">출처: ${esc(S.src)} ${S.rows.toLocaleString()}건(시간대별) 가공. 이 API에는 2025 시간대별 공연명 · 관람객 수가 들어 있고 주차대수 · 날씨 칸은 비어 있어서, 출차 곡선은 위 2024년 7월 입출차 파일로 계산했어요.</p></section>`;
   }
   function render() {

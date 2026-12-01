@@ -5,9 +5,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // lv: 0 여유 · 1 보통 · 2 몰림 · 3 매우 몰림 (예시)
   const SHOWS = [
-    { id: 'c1', hall: 'KSPO DOME', kind: '대형 콘서트', start: '19:00', run: 180, lv: [3, 1, 1], near: ['P01', 'P05', 'P03'] },
-    { id: 'c2', hall: '올림픽홀', kind: '뮤지컬 · 공연', start: '19:30', run: 150, lv: [2, 0, 0], near: ['P11', 'P12', 'P13'] },
-    { id: 'c3', hall: '티켓링크 라이브 아레나', kind: '콘서트', start: '18:00', run: 150, lv: [3, 1, 1], near: ['P13', 'P14', 'P04'] },
+    { id: 'c1', hall: 'KSPO DOME', kind: '대형 콘서트', start: '19:00', run: 180, lv: [3, 2, 1], near: ['P01', 'P05', 'P03'] },
+    { id: 'c2', hall: '올림픽홀', kind: '뮤지컬 · 공연', start: '19:30', run: 150, lv: [2, 1, 0], near: ['P11', 'P12', 'P13'] },
+    { id: 'c3', hall: '티켓링크 라이브 아레나', kind: '콘서트', start: '18:00', run: 150, lv: [3, 2, 1], near: ['P13', 'P14', 'P04'] },
     { id: 'c4', hall: '88잔디마당', kind: '야외 페스티벌', start: '14:00', run: 420, lv: [3, 3, 2], near: ['P07', 'P08', 'P09'] },
   ];
   const LV = [['여유', 'l0'], ['보통', 'l1'], ['몰림', 'l2'], ['매우 몰림', 'l3']];
@@ -45,24 +45,24 @@
       <ol class="cxlv">${[['정점 15분', 0], ['30분 뒤', 1], ['60분 뒤', 2]].map(([t, k]) => `<li class="${st[k] > P.base[bi(k)] * 1.6 ? 'l3' : st[k] > P.base[bi(k)] * 1.15 ? 'l2' : 'l1'}${k === 1 ? ' best' : ''}"><span class="t">${t}<small>${hm(e.peakAt, k * 2)}</small></span><span class="bar"><i style="width:${Math.max(6, Math.round(st[k] / mx * 100))}%"></i></span><span class="v">${is25 ? Math.round(st[k] / st[0] * 100) : st[k] + '대'}</span></li>`).join('')}</ol>
       ${spark(e, P)}
       <p class="oplg"><span><i style="background:#d33a2c"></i>이날 15분별 출차</span><span><i style="background:#9aa1ab"></i>공연 없는 저녁 평균(${P.nNormal}일)</span></p>
-      <p class="cxtip">공연 있는 저녁 ${P.nShow || P.evenings.length}일 평균으로 보면 ${is25 ? `정점 15분을 100으로 놓았을 때 30분 뒤 <b>${100 - pct(av[1], av[0])}</b>, 60분 뒤 <b>${100 - pct(av[2], av[0])}</b>이었어요.` : `정점 15분에 <b>${av[0]}대</b>, 30분 뒤 <b>${av[1]}대</b>(${pct(av[1], av[0])}% 적음), 60분 뒤 <b>${av[2]}대</b>(${pct(av[2], av[0])}% 적음)가 나갔어요.`} 30분만 늦게 나가도 훨씬 덜 붐벼요. 그 시간을 주변 가게에서 보내 보세요.</p>
+      <p class="cxtip">공연 있는 저녁 ${P.nShow || P.evenings.length}일 평균으로 보면 ${is25 ? `정점 15분을 100으로 놓았을 때 30분 뒤 <b>${100 - pct(av[1], av[0])}</b>, 60분 뒤 <b>${100 - pct(av[2], av[0])}</b>이었어요.` : `정점 15분에 <b>${av[0]}대</b>, 30분 뒤 <b>${av[1]}대</b>(${pct(av[1], av[0])}% 적음), 60분 뒤 <b>${av[2]}대</b>(${pct(av[2], av[0])}% 적음)가 나갔어요.`} 30분 뒤엔 출구가 절반쯤 한산해져요. 그 시간을 주변 가게에서 보내 보세요.</p>
       <p class="fine">${is25 ? `출처: 문화공공데이터광장 올림픽공원 2025 입출차정보와 2025 연계 데이터(공연명, 관람객 수). 전체 ${(P.total || 0).toLocaleString()}건 가운데 마감 전까지 받은 ${P.rows.toLocaleString()}건(${P.from}~${P.to})을 가공해서 비율로만 보여 줘요. 공연 있는 저녁은 연계 데이터에 18시 이후 공연이 있던 날이에요.` : `출처: ${esc(P.src)} ${P.rows.toLocaleString()}건 가공. 공연 있는 저녁은 18~24시 15분 출차 정점이 그달 중앙값(${P.medPeak}대)의 1.4배를 넘은 날로 골랐어요. 공연명은 공공데이터 영문 공연정보에 그날 날짜로 적힌 것만 붙였어요.`}</p>
     </section>`;
   }
-  function best(s) { let i = 0; s.lv.forEach((v, k) => { if (k > 0 && v < s.lv[i]) i = k; }); return i; }
+  function best(s) { return s.lv[1] < s.lv[0] ? 1 : s.lv[2] < s.lv[0] ? 2 : 0; }   // 처음으로 한 단계 줄어드는 때
   function html() {
     const s = SHOWS.find(x => x.id === sel) || SHOWS[0];
     const end = add(s.start, s.run), b = best(s);
     const M = window.MAPDATA, SP = Object.fromEntries(M.spaces.map(x => [x.id, x]));
     const steps = [['공연 직후', end], ['30분 뒤', add(end, 30)], ['60분 뒤', add(end, 60)]];
     return `<div id="cxwrap">${realHTML()}<section class="cx" id="cx">
-      <h3>공연장별 예보 <span class="tag demo">시연용 예시</span></h3>
+      <h3>공연장별 예보 <span class="tag demo">예시 공연일</span></h3>
       <div class="cxpick" role="tablist">${SHOWS.map(x => `<button role="tab" aria-selected="${x.id === s.id}" class="${x.id === s.id ? 'on' : ''}" data-cx="${x.id}"><b>${esc(x.hall)}</b><small>${esc(x.kind)} · ${esc(x.start)} 시작</small></button>`).join('')}</div>
       <p class="cxend">종료 예상 <b>${end}</b> <small>(${esc(s.start)} 시작 · 약 ${Math.round(s.run / 6) / 10}시간)</small></p>
       <ol class="cxlv">${steps.map(([t, hm], k) => `<li class="${LV[s.lv[k]][1]}${k === b ? ' best' : ''}"><span class="t">${t}<small>${hm}</small></span><span class="bar"><i style="width:${25 + s.lv[k] * 25}%"></i></span><span class="v">${LV[s.lv[k]][0]}</span></li>`).join('')}</ol>
       <p class="cxtip">${b === 0 ? '바로 나가도 괜찮아요.' : `바로 나가면 출차가 몰려요. <b>${steps[b][0]}(${steps[b][1]})</b>에 나가면 덜 붐벼요 — 그 사이 주변 가게에 들러 보세요.`}</p>
       ${b ? `<ul class="cxnear">${s.near.filter(id => SP[id]).map(id => `<li><button data-act="space" data-id="${id}"><b>${esc(SP[id].bld)}</b><small>${esc(SP[id].was)} · ${esc(SP[id].addr)}</small></button></li>`).join('')}</ul>` : ''}
-      <p class="fine demo">시연용 예시 — 공연 · 시각 · 몰림 단계는 지어낸 값이에요. 실제 서비스는 「올림픽공원 2025 차량입출차, 공연, 날씨정보 등 연계 데이터」와 공연 · 대관 정보로 공연장 · 요일 · 시작 시각이 비슷한 지난 공연의 종료 뒤 출차를 묶어 계산해요.</p>
+      <p class="fine demo">예시 공연일이에요. 공연과 시각은 지어낸 값이고, 몰림 단계는 위 실제 기록의 평균 흐름(정점에서 30분 뒤 절반, 60분 뒤 3분의 1 남짓)에 맞췄어요. 공연장별 예보는 2025 입출차정보와 2024년 7월 입출차 기록에 공연장 정보가 붙으면 계산해요.</p>
     </section></div>`;
   }
   document.addEventListener('click', e => {
