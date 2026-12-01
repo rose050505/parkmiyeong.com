@@ -323,7 +323,7 @@
     const q = view.q.trim(), t = q.replace(/\s/g, '');
     const ws = store.wishes().filter(w => (w.title + w.cat + w.why).replace(/\s/g, '').includes(t));
     const ss = M.spaces.filter(s => (s.was + s.addr + s.bld).replace(/\s/g, '').includes(t));
-    const hint = /창업|사장|가게를?열|개업|운영|매출|손님/.test(t) ? `<button class="ntc prog" data-act="owner"><span class="nk">혹시</span><b>사장님 입구로 갈까요?</b><small>창업 · 경영 상담</small></button>`
+    const hint = /창업|사장|가게를?열|개업|운영|매출|손님/.test(t) ? `<button class="ntc prog" data-act="mystore"><span class="nk">혹시</span><b>주변 가게 화면으로 갈까요?</b><small>공연 달력 · 준비량 · 바람에 답하기</small></button>`
       : /학생|대학생|학점|장학|경력|인턴/.test(t) ? `` : '';
     return `${back()}
       <section class="sphead"><p class="kick">검색</p><h2>「${esc(q)}」</h2></section>${hint}
@@ -344,7 +344,7 @@
     const al = MY() ? MY().alertsFor(st.user) : [];
     const html = `${back()}
       <section class="sphead"><p class="kick">내 페이지</p><h2>${esc(st.user.name)}</h2><p class="was">@${esc(st.user.id || '')} · ${esc(rolesOf(st.user).map(roleName).join(' · '))}</p></section>
-      <section class="alert"><b>알림</b><p>내가 쓰거나 공감한 바람에 <b>근처 가게가 답하면</b> 여기에 알려 드려요. 시범 운영이 시작되면 내 바람과 같은 업종의 가게가 빈칸에 열릴 때 「내 바람이 가게로」 알림과 첫 방문 쿠폰도 보낼 예정이에요 [제안].</p>
+      <section class="alert"><b>알림</b><p>내가 쓰거나 공감한 바람에 <b>근처 가게가 답하면</b> 여기에 알려 드려요. 공연 날에는 고른 공연의 종료 예상 시각과 덜 붐비는 출차 시간도 알려 드려요(실제 서비스).</p>
         ${al.length ? `<ul class="alist">${al.map(x => `<li class="${x.unread ? 'new' : ''}${x.kind === 'end' ? ' end' : ''}">
           <p>${x.unread ? '<span class="tag mine">새 알림</span> ' : ''}${alertText(x)}${x.self ? ' <small class="fine">(내 가게 답)</small>' : ''}</p>
           ${x.kind === 'end' ? '' : `<p class="am">${esc(x.a.menu)} — ${esc(x.a.reply)}</p>${x.a.state === '끝남' ? '<p class="fine">지금은 끝난 메뉴예요.</p>' : `<button class="cta2 sm" data-act="showcard" data-id="${esc(x.a.id)}">가게에서 이 화면 보여 주기</button> <button class="link" data-act="storemap" data-id="${esc(x.a.id)}">지도에서 가게 보기</button>`}`}</li>`).join('')}</ul>` : ''}</section>
@@ -356,7 +356,7 @@
   }
   // 내 바람: 쓴 사람(uid)이 있는 바람은 그 사람 것만, 예전 바람(uid 없음)은 이 브라우저 것으로
   const myWishes = () => SV() ? store.wishes().filter(w => st.user && w.uid === st.user.id) : st.wishes.filter(w => !w.uid || (st.user && w.uid === st.user.id));
-  const roleName = r => ({ citizen: '관람객', pre: '예비 사장님', open: '기존 사장님', student: '대학생', ops: '운영단' }[r] || '관람객');
+  const roleName = r => ({ citizen: '관람객', pre: '예비 사장님', open: '주변 가게 사장님', student: '관람객', ops: '공원 운영팀' }[r] || '관람객');
 
   // ---------------- 머리띠 · 왼쪽 ----------------
   function renderMe() {
@@ -396,10 +396,10 @@
     after = fn; authForm('login');
   }
   function authForm(tab, msg) {
-    const roles = ['citizen', 'pre', 'open', 'student', 'ops'];
+    const roles = ['citizen', 'open', 'ops'];
     openModal(`<div class="auth">
       <div class="atabs" role="tablist"><button class="${tab === 'login' ? 'on' : ''}" data-act="atab" data-v="login" role="tab">로그인</button><button class="${tab === 'signup' ? 'on' : ''}" data-act="atab" data-v="signup" role="tab">회원가입</button></div>
-      ${msg ? `<p class="amsg">${esc(msg)}</p>` : `<p class="amsg">바람 · 공감 · 지원은 회원만 할 수 있어요. 보기는 누구나 할 수 있어요.</p>`}
+      ${msg ? `<p class="amsg">${esc(msg)}</p>` : `<p class="amsg">바람 · 공감은 회원만 할 수 있어요. 보기는 누구나 할 수 있어요.</p>`}
       <button class="cta quick" data-act="aquick">바로 시작하기 <small>아이디 없이</small></button>
       ${SV() || DEMO ? '<button class="cta2 quick" data-act="aowner">가게 사장님으로 바로 시작 <small>방이동 예시 가게 계정</small></button>' : ''}
       <p class="aor"><span>또는 아이디로</span></p>
@@ -414,7 +414,7 @@
         <label>아이디<input name="uid" autocomplete="username" maxlength="20" required></label>
         <label>비밀번호<input name="pw" type="password" autocomplete="new-password" maxlength="64" required></label>
         <label>비밀번호 확인<input name="pw2" type="password" autocomplete="new-password" maxlength="64" required></label>
-        <p class="fine">본 서비스에서는 휴대폰 본인인증으로 한 사람이 한 계정을 써요(이벤트 중복 방지) [제안].</p>
+        <p class="fine">본 서비스에서는 휴대폰 본인인증으로 한 사람이 한 계정을 써요(공감 중복 방지) [제안].</p>
         <fieldset class="aroles"><legend>어떤 분이세요? <small>나중에 바꿀 수 있어요</small></legend><div class="chips">${roles.map((r, i) => `<label><input type="radio" name="role" value="${r}"${i === 0 ? ' checked' : ''}><span>${roleName(r)}</span></label>`).join('')}</div></fieldset>
         <label class="agree2"><input type="checkbox" name="terms" checked> 이용약관 · 개인정보 수집 · 이용에 동의해요</label>
         <p class="err" id="aerr" hidden></p>
@@ -543,7 +543,7 @@
       }
       case 'aquick': if (SV()) { const n = '회원' + String(Date.now()).slice(-4); b.disabled = true; b.textContent = '가입 중…'; window.BK.signup(null, null, n).then(a => signedIn(Object.assign(a, { role: 'citizen' }), `가입 완료 · ${n}님, 반가워요`), () => { b.disabled = false; b.textContent = '바로 시작하기'; toast('서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요'); }); return; } { const acc = st.accounts || (st.accounts = {}); const uid = 'p' + Date.now().toString(36), n = '회원' + String(Date.now()).slice(-4); acc[uid] = { name: n, role: 'citizen', pw: '', at: Date.now() }; save(); return signedIn(Object.assign({ id: uid }, acc[uid]), `가입 완료 · ${n}님, 반가워요`); }
       case 'averify': { b.classList.add('done'); b.textContent = '✓ 인증 완료'; b.disabled = true; const e = $('#aerr'); if (e) e.hidden = true; return; }
-      case 'join': return needAuth(() => { st.entered = true; save(); toast('이벤트 참여 신청 완료! 이벤트가 열리면 남긴 바람이 자동 응모돼요'); document.body.classList.add('pulse'); setTimeout(() => document.body.classList.remove('pulse'), 2400); render(); });
+      case 'join': return needAuth(() => { st.entered = true; save(); toast('참여 완료! 지도에서 가게를 눌러 「공연 끝나고 이런 곳 있으면」을 남겨 주세요'); document.body.classList.add('pulse'); setTimeout(() => document.body.classList.remove('pulse'), 2400); render(); });
     }
   });
 
