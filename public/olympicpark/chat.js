@@ -12,7 +12,7 @@
       <div class="cchips" id="chatChips"></div>
       <form class="cform" id="chatForm"><input id="chatIn" type="text" placeholder="예: 공연 끝나고 언제 나가요?" autocomplete="off" aria-label="도우미에게 묻기"><button class="csend">보내기</button></form>
     </section>`);
-  const DEMO = '<br><small>이 답은 사이트 안내 문구예요. 주차 · 분실 · 이용 질문은 공공데이터 「자주 묻는 질문정보」에서 찾아 답해요.</small>';
+  const DEMO = '<br><small>이 답은 사이트 안내 문구예요. 주차, 분실, 공원 이용 질문은 공공데이터 자주 묻는 질문정보에서 찾아 답해요.</small>';
   const btn = (act, label, extra = '') => `<button class="chip" data-c="${act}"${extra}>${esc(label)}</button>`;
   const RULES = [
     [/출차|나가|주차|막혀|붐벼|언제/, () => { A.go('home'); const P = window.PARK, v = P && P.avgStage; return (v ? `실제 데이터(2024년 7월 입출차)로 보면 공연 있는 저녁엔 출차 정점 15분에 평균 <b>${v[0]}대</b>, <b>30분 뒤 ${v[1]}대</b>, 60분 뒤 ${v[2]}대가 나갔어요. <b>30분만 늦게 나가면 절반쯤</b>으로 줄어요. ` : '') + '첫 화면에 「공연 끝난 뒤 출차」를 열어 뒀어요. 그 30분은 지도의 주변 가게에서 보내 보세요.'; }],
@@ -33,7 +33,7 @@
     FAQS.forEach(f => { const T = bg(f.q), A = bg(f.a); const sc = Q.reduce((n, x) => n + (T.has(x) ? 2 : A.has(x) ? 0.5 : 0), 0) / Q.length; if (!best || sc > best.sc) best = { f, sc }; });
     return best && best.sc >= 0.6 ? best.f : null;
   }
-  const faqHTML = f => `<b>「${esc(f.q)}」</b><br>${esc(f.a.length > 260 ? f.a.slice(0, 260) + '…' : f.a)}<br><small>출처: 공공데이터포털 「한국체육산업개발 자주 묻는 질문정보」 (${esc(f.d)} 등록) — 실제 데이터</small>`;
+  const faqHTML = f => `<b>「${esc(f.q)}」</b><br>${esc(f.a.length > 260 ? f.a.slice(0, 260) + '…' : f.a)}<br><small>출처: 공공데이터포털 한국체육산업개발 자주 묻는 질문정보 (${esc(f.d)} 등록) — 실제 데이터</small>`;
   function answer(t) {
     if (!t || /^(안녕|hi|hello)/i.test(t.trim())) return '안녕하세요! 올림픽공원 <b>공연 끝난 뒤 출차</b> · <b>주변 가게</b> · <b>유실물</b>을 도와 드려요.';
     const f = faqHit(t);

@@ -851,3 +851,6 @@ section.cx.real { border-color: #9cc3a9; background: #fbfffc; }
 .cxdays button.on { border-color: #1e7a45; background: #e4f5ea; font-weight: 700; }
 .cxspark { width: 100%; height: auto; display: block; margin-top: 6px; }
 .mcald span { overflow-wrap: anywhere; font-size: 11.5px; }
+.cxyr { display: flex; gap: 4px; margin: 0 0 8px; }
+.cxyr button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.cxyr button.on { background: #1e7a45; border-color: #1e7a45; color: #fff; font-weight: 700; }

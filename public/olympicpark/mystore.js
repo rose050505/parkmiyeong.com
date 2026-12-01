@@ -560,7 +560,7 @@
     const days = Array.from({ length: 7 }, (_, i) => ymd(new Date(now.getTime() + i * 864e5)));
     return `<section class="ocard mcal"><div class="ohead"><h2>공연 달력 <span class="tag real">2025 실제 데이터</span></h2><p class="was">작년(2025) 같은 날짜의 올림픽공원 공연 · 시간 · 관람객 수 — 공연 있는 날은 끝난 뒤 30분 손님을 준비해요. 올해 일정은 공연 · 대관 정보가 연결되면 바뀌어요.</p></div>
       <ol class="mcald">${days.map(t => { const L = showsOn(t); return `<li class="${L.length ? 'on' : ''}"><b>${md(t)} ${WD[wd(t)]}</b>${L.length ? L.map(x => `<span>${esc(nm(x))}<small>${x.from}~${endH(x)}쯤 · ${x.aud.toLocaleString()}명</small></span>`).join('') : '<span class="no">공연 없음</span>'}</li>`; }).join('')}</ol>
-      <p class="fine">출처: 문화공공데이터광장 「한국체육산업개발(주)_올림픽공원 2025 차량입출차, 공연, 날씨정보 등 연계 데이터」 — 시간대별 공연명 · 관람객 수. 시간은 공연이 걸린 시간대(1시간 단위)라 「쯤」이에요.</p></section>`;
+      <p class="fine">출처: 문화공공데이터광장 올림픽공원 2025 연계 데이터의 시간대별 공연명과 관람객 수. 시간은 공연이 걸린 시간대(1시간 단위)라 「쯤」이에요.</p></section>`;
   }
   function prepLine(a) {
     return `<span class="mcxday">${concertDay(prep(a).tm)}</span><br>` + prepLine0(a);
@@ -679,7 +679,7 @@
     const P = window.PARK, v = P && P.avgStage;
     return `<section class="mcol"><h3>공연 날 손님 흐름 <span class="tag real">실제 데이터 · 2024년 7월</span></h3>
       ${v ? `<p class="mq">공연 있는 저녁 ${P.evenings.length}일 평균 · 15분 출차</p><p>정점 <b>${v[0]}대</b> → 30분 뒤 <b>${v[1]}대</b> → 60분 뒤 <b>${v[2]}대</b></p>
-      <p class="fine">출차 정점 전후 30~60분이 「30분 더」 손님이 오는 시간이에요. 출처: 공공데이터포털 「올림픽공원 입출차 정보」(동2 · 남2 · 북2문). 우리 가게 손님 수와 견주는 건 「바람 보고 온 손님」 기록이 쌓이면 보여 줘요.</p>` : '<p class="fine">출차 데이터를 불러오지 못했어요.</p>'}</section>`;
+      <p class="fine">출차 정점 전후 30~60분이 「30분 더」 손님이 오는 시간이에요. 출처: 공공데이터포털 올림픽공원 입출차 정보(동2문, 남2문, 북2문). 우리 가게 손님 수와 견주는 건 「바람 보고 온 손님」 기록이 쌓이면 보여 줘요.</p>` : '<p class="fine">출차 데이터를 불러오지 못했어요.</p>'}</section>`;
   }
 
   function k1(c, s) {
