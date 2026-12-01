@@ -854,3 +854,28 @@ section.cx.real { border-color: #9cc3a9; background: #fbfffc; }
 .cxyr { display: flex; gap: 4px; margin: 0 0 8px; }
 .cxyr button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
 .cxyr button.on { background: #1e7a45; border-color: #1e7a45; color: #fff; font-weight: 700; }
+
+/* 12/1 폰 화면 손질 (640px 이하만, PC 그대로) */
+.pin.venue.below { transform: translateY(calc(100% + 14px)); }
+.pin.venue.hide { visibility: hidden; }
+@media (max-width: 640px) {
+  .hello .flow3 { display: none; }   /* 위 메뉴 칩과 같은 내용이라 안내 창에서는 빼고 출차 카드를 바로 보이게 */
+  .hello h2 { font-size: 18px; margin-bottom: 4px; }
+  .hello p { font-size: 13.5px; margin: 0 0 6px; }
+  .chatfab { top: auto; bottom: calc(42vh + 12px); left: auto; right: 10px; }   /* 지도 왼쪽 위 핀을 가리지 않게 안내 창 바로 위 오른쪽 */
+  body.panel-open .chatfab { bottom: calc(72vh + 12px); }
+  .pin.wish { font-size: 11.5px; padding: 2px 3px 2px 8px; gap: 4px; }
+  .pin.wish .t { max-width: 112px; }
+  .pin.venue { font-size: 10.5px; padding: 2px 6px; }
+  body.work-open .chatfab { top: auto; bottom: 16px; left: auto; right: 12px; }   /* 작업 화면은 원래대로 오른쪽 아래 */
+  .k1grid { grid-template-columns: minmax(0, 1fr); }
+  .k1grid > *, .orow > *, .ofs, .mrow > * { min-width: 0; }
+  .ofl input, .ofl select, .ofl textarea, .mrow input { max-width: 100%; box-sizing: border-box; }
+  .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .owrap { padding-left: 10px; padding-right: 10px; }
+  .ocard { padding-left: 14px; padding-right: 14px; }
+  .otable { font-size: 12px; }
+  .otable th, .otable td { padding: 6px 4px; }
+  .otable td:first-child .link { white-space: nowrap; font-size: 12px; }
+  .otable td:first-child small { display: block; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

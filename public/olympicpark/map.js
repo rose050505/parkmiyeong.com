@@ -16,13 +16,26 @@
   }));
 
   // 의견 핀이 겹치면 우선순위(z) 낮은 쪽을 하트만 남은 작은 핀으로, 그래도 겹치면 숨김(확대하면 다시 보임)
-  function declutter(list) {
+  // 폰(640px 이하)에서만 더: 공연장 이름표끼리 겹치면 아래쪽으로 내리고, 지도 가장자리에 걸친 의견 핀은 하트만 남긴다
+  function declutter(list, el) {
     const taken = [];
+    const hit = r => taken.some(t => r.left < t.right + 2 && r.right > t.left - 2 && r.top < t.bottom + 2 && r.bottom > t.top - 2);
+    const phone = window.innerWidth <= 640;
+    const venues = list.filter(p => p._el.classList.contains('venue'));
+    venues.forEach(p => p._el.classList.remove('below', 'hide'));
+    if (phone) {
+      for (const p of venues.sort((a, b) => (/KSPO/.test(b.id) ? 1 : 0) - (/KSPO/.test(a.id) ? 1 : 0))) {
+        let r = p._el.getBoundingClientRect();
+        if (hit(r)) { p._el.classList.add('below'); r = p._el.getBoundingClientRect(); if (hit(r)) { p._el.classList.add('hide'); continue; } }
+        taken.push(r);
+      }
+    }
+    const box = phone && el ? el.getBoundingClientRect() : null;
     for (const p of list.filter(p => p._el.classList.contains('wish')).sort((a, b) => (b.z || 0) - (a.z || 0))) {
       p._el.classList.remove('compact', 'hide');
-      const hit = r => taken.some(t => r.left < t.right + 2 && r.right > t.left - 2 && r.top < t.bottom + 2 && r.bottom > t.top - 2);
       let r = p._el.getBoundingClientRect();
-      if (hit(r)) { p._el.classList.add('compact'); r = p._el.getBoundingClientRect(); if (hit(r)) { p._el.classList.add('hide'); continue; } }
+      const off = r => box && (r.left < box.left + 4 || r.right > box.right - 4);
+      if (hit(r) || off(r)) { p._el.classList.add('compact'); r = p._el.getBoundingClientRect(); if (hit(r)) { p._el.classList.add('hide'); continue; } }
       taken.push(r);
     }
   }
@@ -41,7 +54,7 @@
     const map = new kakao.maps.Map(el, { center: new kakao.maps.LatLng((y0 + y1) / 2, (x0 + x1) / 2), level: 3 });
     map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
     let ovs = [], cur = [];
-    const tidy = () => requestAnimationFrame(() => declutter(cur));
+    const tidy = () => requestAnimationFrame(() => declutter(cur, el));
     kakao.maps.event.addListener(map, 'idle', tidy);
     if (h.onSpot) kakao.maps.event.addListener(map, 'click', e => h.onSpot(e.latLng.getLng(), e.latLng.getLat()));
     return {
@@ -86,7 +99,7 @@
       stage.style.transform = `translate(${tx}px,${ty}px)`;
       svg.style.transform = `scale(${s})`;
       for (const p of pins) { const [a, b] = p._xy; p._el.style.left = a * s + 'px'; p._el.style.top = b * s + 'px'; }
-      declutter(pins);
+      declutter(pins, el);
     }
     // 의견 핀이 겹치면 우선순위(z) 낮은 쪽을 하트만 남은 작은 핀으로
 
