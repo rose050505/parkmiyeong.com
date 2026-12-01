@@ -21,7 +21,11 @@
       "destination": "/drafthon/binkan/index.html"
     },
     {
-      "source": "/((?!api/|drafthon/).*)",
+      "source": "/olympicpark/",
+      "destination": "/olympicpark/index.html"
+    },
+    {
+      "source": "/((?!api/|drafthon/|olympicpark/).*)",
       "destination": "/index.html"
     }
   ],
@@ -71,6 +75,19 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/olympicpark/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     }
