@@ -177,7 +177,7 @@
         <div class="tblwrap"><table class="otable"><thead><tr><th>날짜</th><th>출차 정점</th><th>정점 15분</th><th>30분 뒤 15분</th><th>60분 뒤 15분</th></tr></thead><tbody>${rows}</tbody></table></div>
         <h3 style="margin:14px 0 4px">${e.date} (${e.wd}) 18~24시 15분별 출차</h3>
         ${realChart(e, P)}
-        <p class="fine">출처: ${esc(P.src)} ${P.rows.toLocaleString()}건을 이 컴퓨터에서 가공(tools/build_parking.py). 공연명은 영문 공연정보 파일에 그날 날짜로 적힌 것만 붙였어요. 2025 연계 데이터(공연명 · 날씨)로 공연별 예보를 만드는 것은 인증키 받는 중이라 아래 예보 표는 아직 예시예요.</p></section>`;
+        <p class="fine">출처: ${esc(P.src)} ${P.rows.toLocaleString()}건을 이 컴퓨터에서 가공(tools/build_parking.py). 공연명은 영문 공연정보 파일에 그날 날짜로 적힌 것만 붙였어요. 2025년 공연 일정과 관람객 수는 바로 아래 표에 있어요. 공연장 구분은 데이터에 없어서 그 아래 공연장별 예보는 아직 예시예요.</p></section>`;
   }
   function shows25Section() {
     const S = window.SHOWS25; if (!S || !S.days.length) return '';
