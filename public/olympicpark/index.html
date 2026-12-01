@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="/olympicpark/">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공연 끝, 30분 더 — 올림픽공원 공연 출차 분산 · 주변 가게 연결</title>
+<meta name="description" content="올림픽공원 공연이 끝난 뒤 출차 몰림을 미리 알려 주고, 그 30분을 주변 가게로 연결해 출차는 나누고 지역 가게는 살립니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="공연 끝, 30분 더">
+<meta property="og:title" content="공연 끝, 30분 더 — 올림픽공원 공연 출차 분산 · 주변 가게 연결">
+<meta property="og:description" content="공연 끝나고 바로 나가면 출차가 몰려요. 30분만 주변 가게에 들렀다 가면 덜 붐비고, 가게는 미리 준비해요.">
+<meta property="og:image" content="https://parkmiyeong.com/olympicpark/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://parkmiyeong.com/olympicpark/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" data-act="home"><span class="mark">30분</span><span class="name">공연 끝, 30분 더</span></a>
+  <form class="search" id="search" role="search">
+    <input id="q" type="search" placeholder="가게 · 업종 찾기 (예: 국밥)" autocomplete="off" aria-label="검색">
+    <button type="submit">찾기</button>
+  </form>
+  <div class="me" id="me"></div>
+</header>
+
+<main class="body">
+  <nav class="rail" aria-label="입구">
+    <p class="railh">누가 쓰나요</p>
+    <button class="door" data-act="home"><b>관람객</b><small>오늘 공연 · 출차 몰림 · 30분 지도</small></button>
+    <button class="door" data-act="mystore"><b>주변 가게</b><small>공연 달력 · 준비량 · 바람에 답하기</small></button>
+    <button class="door" data-act="ops"><b>공원 운영팀</b><small>공연별 출차 예보 · 운영 표</small></button>
+    <button class="door minor" data-act="howto"><b>이용 방법</b><small>출차 예보 · 바람 · 공감이 뭔가요</small></button>
+    <div class="railbox" id="railBox"></div>
+  </nav>
+
+  <section class="mapwrap">
+    <div id="map" class="map" aria-label="올림픽공원 주변 지도"></div>
+    <div class="legend"><span><i class="lg sp"></i>주변 가게(예시)</span><span><i class="lg wi"></i>관람객 바람이 붙은 곳</span></div>
+    <div id="mapmsg" class="mapmsg" hidden></div>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <section class="work" id="work" aria-live="polite"></section>
+</main>
+
+<footer class="event" id="event">
+  <span class="eb">시연판</span>
+  <span class="et">공연 끝나고 「이런 곳 있으면」을 남겨 주세요 — 가게 · 숫자는 시연용 예시예요</span>
+  <button data-act="join">참여하기</button>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="data/spaces.js"></script>
+<script src="data/seed.js"></script>
+<script src="data/support.js"></script>
+<script src="map.js"></script>
+<script src="concert.js"></script>
+<script>window.BINKAN_DEMO = true;</script>
+<script src="app.js"></script>
+<script src="owner.js"></script>
+<script src="mystore.js"></script>
+<script src="ops.js"></script>
+<script src="student.js"></script>
+<script src="assist.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
